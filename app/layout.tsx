@@ -1,99 +1,113 @@
 import "./assets/globals.css";
 
-import { Metadata } from "next";
-import Link from "next/link";
 import { Analytics } from "@vercel/analytics/react";
-import localFont from "next/font/local";
-import { JetBrains_Mono } from "next/font/google";
-
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { LocaleEnter } from "@/app/components/locale-enter";
+import { SiteFooter } from "@/app/components/site-footer";
+import { SiteHeader, SkipLink } from "@/app/components/site-header";
+import { TricolorBar } from "@/app/components/tricolor-bar";
+import { messages } from "@/lib/content/messages";
+import { personJsonLd, profile } from "@/lib/content/profile";
 import { cn } from "@/lib/utils";
-import { RESUME_URL, personJsonLd } from "@/lib/content/profile";
+import { getRequestLocale } from "@/lib/request-locale";
+import { themeBootScript } from "@/lib/theme-script";
 
-const SaansFont = localFont({
-	src: "./saans-font.woff2",
+const inter = Inter({
+	subsets: ["latin", "latin-ext"],
+	weight: ["400", "500"],
 	display: "swap",
+	variable: "--font-inter",
+	adjustFontFallback: true,
 });
 
-const JetBrainsMonoFont = JetBrains_Mono({
+const jakarta = Plus_Jakarta_Sans({
+	subsets: ["latin", "latin-ext"],
+	weight: ["600", "700"],
+	display: "swap",
+	variable: "--font-plus-jakarta",
+	adjustFontFallback: true,
+});
+
+const mono = JetBrains_Mono({
+	subsets: ["latin"],
+	weight: ["400"],
 	display: "swap",
 	variable: "--font-monospace",
-	subsets: ["latin"],
+	adjustFontFallback: true,
 });
 
+export const viewport: Viewport = {
+	width: "device-width",
+	initialScale: 1,
+	themeColor: "#E8E6E1",
+};
+
 export const metadata: Metadata = {
-	title: "Heytor Victor - Software Engineer",
-	description: "Heytor Victor is a python software engineer.",
+	metadataBase: new URL("https://heytor.dev"),
+	title: {
+		default: messages.pt.metaTitle,
+		template: "%s",
+	},
+	description: messages.pt.metaDescription,
+	authors: [{ name: "Heytor Victor", url: "https://heytor.dev" }],
+	creator: "Heytor Victor",
 	openGraph: {
-		title: "Heytor Victor - Software Engineer",
+		title: messages.pt.metaTitle,
+		locale: "pt_BR",
+		siteName: "Heytor Victor",
+		type: "website",
 		images: [
 			{
 				url: "/og.png",
 				width: 1200,
 				height: 630,
-				alt: "Heytor Victor - Software Engineer",
+				alt: messages.pt.metaTitle,
 			},
 		],
-		siteName: "Heytor Victor - Software Engineer",
 	},
-	metadataBase: new URL("https://heytor.dev"),
+	twitter: {
+		card: "summary_large_image",
+		images: ["/og.png"],
+	},
 };
 
-export default function RootLayout({
+export default async function RootLayout({
 	children,
 }: {
 	children: React.ReactNode;
 }) {
+	const locale = await getRequestLocale();
+	const copy = messages[locale];
+	const jsonLd = {
+		...personJsonLd,
+		jobTitle: copy.jobTitle,
+		description: copy.metaDescription,
+		knowsLanguage: ["pt-BR", "en"],
+		knowsAbout: profile.skills,
+	};
+
 	return (
-		<html lang="en">
-			<head>
+		<html
+			lang={locale === "pt" ? "pt-BR" : "en"}
+			suppressHydrationWarning
+			className={cn(inter.variable, jakarta.variable, mono.variable)}
+		>
+			<body className={cn(inter.className, "flex min-h-dvh flex-col antialiased")}>
+				<script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
 				<script
 					type="application/ld+json"
-					dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+					dangerouslySetInnerHTML={{
+						__html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+					}}
 				/>
-			</head>
-			<body
-				className={cn(
-					SaansFont.className,
-					JetBrainsMonoFont.variable,
-					"bg-slate-50",
-				)}
-			>
-				<div className="max-w-2xl lg:max-w-xl mx-auto">
-					<header className="pt-8 md:pt-16 pb-16 px-4 md:px-0 flex justify-between">
-						<Link href="/">
-							<h1 className="text-base-line-height font-mono font-semibold text-slate-950">
-								hv
-							</h1>
-						</Link>
-						<nav className="flex gap-4">
-							<Link
-								className="text-slate-950 text-sm tracking-tighter font-mono font-semibold"
-								href="/contact"
-							>
-								Contact
-							</Link>
-							<Link
-								href={RESUME_URL}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="group bg-slate-950 hover:bg-slate-800 transition-colors inline-block font-mono text-xs-line-height font-semibold rounded-full px-4 text-white"
-							>
-								Resume{" "}
-								<span className="inline-block group-hover:translate-x-2 transition-transform">
-									→
-								</span>
-							</Link>
-						</nav>
-					</header>
-					{children}
-					<footer className="px-4 md:px-0 border-t border-slate-200 py-8 text-slate-700 font-mono text-xs tracking-tight flex justify-between">
-						<p>
-							Copyright &copy; {new Date().getFullYear()} {"/"} All rights
-							reserved.
-						</p>
-						<p>Heytor Victor</p>
-					</footer>
-				</div>
+				<TricolorBar />
+				<LocaleEnter />
+				<SkipLink />
+				<SiteHeader />
+				<div className="flex flex-1 flex-col">{children}</div>
+				<SiteFooter />
+				<TricolorBar />
 				<Analytics />
 			</body>
 		</html>

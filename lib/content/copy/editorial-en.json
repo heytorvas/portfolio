@@ -1,0 +1,73 @@
+{
+	"experiences": {
+		"7da25f8b-3500-4a77-bbfd-983f6cdc98c6": {
+			"role": "Software Engineer",
+			"stack": ["Python", "Flask", "FastAPI", "PostgreSQL", "MySQL", "DynamoDB", "AWS", "Docker"],
+			"projects": [
+				{
+					"name": "Pricing Tool",
+					"everyone": "Internal platform that calculates product costs and profit margins accurately across teams.",
+					"engineers": "Development of an internal tool for product costs and profits."
+				},
+				{
+					"name": "P&S",
+					"everyone": "Automated compliance screening to validate sanctioned and politically exposed individuals.",
+					"engineers": "Development of an internal tool to validate sanctioned and politically exposed people."
+				},
+				{
+					"name": "Anonymous",
+					"everyone": "Data anonymization service protecting sensitive customer records under information security policies.",
+					"engineers": "Development of an internal tool for data anonymization in accordance with information security standards and policies."
+				}
+			]
+		},
+		"eb142ff1-288e-4607-93d4-f4fbc89d53b7": {
+			"role": "Software Engineer",
+			"stack": ["Python", "FastAPI", "Kubernetes", "Airflow", "Spark", "BigQuery", "Databricks", "AWS / GCS"],
+			"projects": [
+				{
+					"name": "Facelink & FaceMatch",
+					"everyone": "Facial biometric validation matching a user’s selfie against their taxpayer ID (CPF) to prevent identity fraud.",
+					"engineers": "Development of a facial biometric validation tool using a selfie and the taxpayer identification number (CPF)."
+				},
+				{
+					"name": "Liveness & Onlylabels",
+					"everyone": "Facial recognition authentication and an internal image-labeling platform used to train vision models.",
+					"engineers": "Development of an authentication tool based on facial recognition. Development of an internal image-labeling tool."
+				}
+			]
+		},
+		"1f05a162-e21b-4977-a6a9-61f759aaa204": {
+			"role": "Data Scientist",
+			"stack": ["Python", "Flask", "Django", "RabbitMQ", "Redis", "PostGIS", "Angular"],
+			"projects": [
+				{
+					"name": "MPF, VALE & MVPOWER",
+					"everyone": "Automated data collection and delivered interactive geographic portals so teams could explore maps, layers, and public documents in real time.",
+					"engineers": "Development of ETLs for data extraction and visualization APIs using a message broker. Development of a GeoNode portal for maps, layers, and documents."
+				}
+			]
+		},
+		"829bb502-0c10-45b4-830a-c9847c2d255d": {
+			"role": "Data Engineer",
+			"stack": ["Python", "Django", "Selenium", "BeautifulSoup", "PostgreSQL", "Angular"],
+			"projects": [
+				{
+					"name": "TCE/TO",
+					"everyone": "Collected municipal spending records from city transparency portals and turned them into clear public statistics dashboards.",
+					"engineers": "ETL scraping of expenses from the transparency portals of Tocantins municipalities. Development of a statistics dashboard about organizations, using APIs."
+				}
+			]
+		}
+	},
+	"educations": {
+		"1b4db6e2-0eed-4e06-8852-a3c133e46a1c": {
+			"school": "UNICV",
+			"degree": "Postgraduate Degree in Data Science and Big Data"
+		},
+		"72965b55-aff4-4ea9-88c5-630f8ac25fd6": {
+			"school": "State of Tocantins University",
+			"degree": "Bachelor Degree in Information Systems"
+		}
+	}
+}

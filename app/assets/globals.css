@@ -1,94 +1,250 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
 	--font-mono: var(--font-monospace);
 }
 
-* {
-	-webkit-font-smoothing: antialiased;
+@theme inline {
+	--font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+	--font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+	--color-surface: var(--surface);
+	--color-on-surface: var(--on-surface);
+	--color-on-surface-variant: var(--on-surface-variant);
+	--color-primary: var(--primary);
+	--color-on-primary: var(--on-primary);
+	--color-primary-hover: var(--primary-hover);
+	--color-secondary: var(--secondary);
+	--color-on-secondary: var(--on-secondary);
+	--color-secondary-container: var(--secondary-container);
+	--color-on-secondary-container: var(--on-secondary-container);
+	--color-surface-lowest: var(--surface-lowest);
+	--color-surface-low: var(--surface-low);
+	--color-surface-mid: var(--surface-mid);
+	--color-surface-high: var(--surface-high);
+	--color-outline: var(--outline);
+	--color-outline-variant: var(--outline-variant);
+
+	--text-display: 44px;
+	--text-display--line-height: 50px;
+	--text-display--letter-spacing: -1.25px;
+	--text-display--font-weight: 700;
+	--text-display-sm: 30px;
+	--text-display-sm--line-height: 36px;
+	--text-display-sm--letter-spacing: -0.75px;
+	--text-display-sm--font-weight: 700;
+	--text-headline: 26px;
+	--text-headline--line-height: 32px;
+	--text-headline--letter-spacing: -0.5px;
+	--text-headline--font-weight: 700;
+	--text-headline-sm: 20px;
+	--text-headline-sm--line-height: 28px;
+	--text-headline-sm--letter-spacing: -0.25px;
+	--text-headline-sm--font-weight: 600;
+	--text-title: 16px;
+	--text-title--line-height: 24px;
+	--text-title--letter-spacing: -0.1px;
+	--text-title--font-weight: 600;
+	--text-body: 17px;
+	--text-body--line-height: 28px;
+	--text-body--letter-spacing: 0px;
+	--text-body--font-weight: 400;
+	--text-body-sm: 15px;
+	--text-body-sm--line-height: 24px;
+	--text-body-sm--letter-spacing: 0px;
+	--text-body-sm--font-weight: 400;
+	--text-label: 14px;
+	--text-label--line-height: 20px;
+	--text-label--letter-spacing: 0px;
+	--text-label--font-weight: 500;
+	--text-label-sm: 12px;
+	--text-label-sm--line-height: 16px;
+	--text-label-sm--letter-spacing: 0px;
+	--text-label-sm--font-weight: 500;
+	--text-mono: 12px;
+	--text-mono--line-height: 18px;
+	--text-mono--letter-spacing: 0px;
+	--text-mono--font-weight: 400;
+	--text-meta: 14px;
+	--text-meta--line-height: 20px;
+	--text-meta--letter-spacing: 0px;
+	--text-meta--font-weight: 400;
 }
 
-.text-xs-line-height {
-	font-size: 0.75rem;
-	line-height: 1.3rem;
+:root {
+	color-scheme: light;
+	--surface: #e8e6e1;
+	--on-surface: #1f1f23;
+	--on-surface-variant: #4a4a52;
+	--primary: #1f1f23;
+	--on-primary: #e8e6e1;
+	--primary-hover: #323238;
+	--secondary: #a81824;
+	--on-secondary: #f5f4f0;
+	--secondary-container: #f2d4d6;
+	--on-secondary-container: #6e131b;
+	--surface-lowest: #f3f2ee;
+	--surface-low: #dfddd7;
+	--surface-mid: #d6d4cd;
+	--surface-high: #cccac2;
+	--outline: #63636c;
+	--outline-variant: #d0cec7;
 }
 
-.text-base-line-height {
-	font-size: 1rem;
-	line-height: 1.2rem;
+.dark {
+	color-scheme: dark;
+	--surface: #26272c;
+	--on-surface: #e4e4e9;
+	--on-surface-variant: #a1a1aa;
+	--primary: #e4e4e9;
+	--on-primary: #26272c;
+	--primary-hover: #d4d4d8;
+	--secondary: #f87171;
+	--on-secondary: #26272c;
+	--secondary-container: #4d171c;
+	--on-secondary-container: #fecaca;
+	--surface-lowest: #1e1f24;
+	--surface-low: #2f3037;
+	--surface-mid: #383941;
+	--surface-high: #444650;
+	--outline: #9ca3af;
+	--outline-variant: #3b3c45;
 }
 
-.not-found{
-	  display: table-cell;
-	  vertical-align: middle;
+html {
+	background: var(--surface);
+	text-size-adjust: 100%;
+	-webkit-text-size-adjust: 100%;
+	-webkit-tap-highlight-color: transparent;
 }
 
-.not-found h1{
-	  font-size: 50px;
-	  display: inline-block;
-	  padding-right: 12px;
-	  animation: type .5s alternate infinite;
+body {
+	background: var(--surface);
+	color: var(--on-surface);
 }
 
-#not-found{
-    display: table;
-    width: 100%;
-    height: 100vh;
-    text-align: center;
+:focus-visible {
+	outline: 2px solid var(--secondary);
+	outline-offset: 3px;
 }
 
-@keyframes type{
-	  from{box-shadow: inset -3px 0px 0px #020617;}
-	  to{box-shadow: inset -3px 0px 0px transparent;}
+::selection {
+	background: var(--secondary-container);
+	color: var(--on-secondary-container);
 }
 
-/* This is needed as there is a bug in Safari which is causing our font weights to render weirdly. */
-@layer utilities {
-	.font-thin,
-	.font-extralight,
-	.font-light,
-	.font-normal,
-	.font-medium,
-	.font-semibold,
-	.font-bold,
-	.font-extrabold,
-	.font-black {
-		font-weight: unset;
+::view-transition {
+	pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+.skip-link {
+	position: absolute;
+	left: 1.5rem;
+	top: 1rem;
+	z-index: 50;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	height: 1px;
+	width: 1px;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.skip-link:focus {
+	clip: auto;
+	clip-path: none;
+	height: auto;
+	width: auto;
+	overflow: visible;
+}
+
+@keyframes lens-in {
+	from {
+		opacity: 0;
+		translate: 0 4px;
+	}
+	to {
+		opacity: 1;
+		translate: 0 0;
+	}
+}
+
+@keyframes locale-out {
+	from {
+		opacity: 1;
+		translate: 0 0;
+	}
+	to {
+		opacity: 0;
+		translate: 0 4px;
+	}
+}
+
+@keyframes locale-in {
+	from {
+		opacity: 0;
+		translate: 0 4px;
+	}
+	to {
+		opacity: 1;
+		translate: 0 0;
+	}
+}
+
+@keyframes menu-in {
+	from {
+		opacity: 0;
+		translate: 0 -4px;
+	}
+	to {
+		opacity: 1;
+		translate: 0 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
 	}
 
-	.font-thin {
-		font-variation-settings: "wght" 100;
+	.lens-panel:not([hidden]) {
+		animation: lens-in 150ms ease-out;
 	}
 
-	.font-extralight {
-		font-variation-settings: "wght" 200;
+	html[data-locale-phase="out"] body {
+		animation: locale-out 160ms ease-out forwards;
+		pointer-events: none;
 	}
 
-	.font-light {
-		font-variation-settings: "wght" 300;
+	html[data-locale-phase="in"] body {
+		animation: locale-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+		pointer-events: none;
 	}
 
-	.font-normal {
-		font-variation-settings: "wght" 400;
+	.menu-panel {
+		animation: menu-in 160ms ease-out;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
 	}
 
-	.font-medium {
-		font-variation-settings: "wght" 500;
-	}
-
-	.font-semibold {
-		font-variation-settings: "wght" 600;
-	}
-
-	.font-bold {
-		font-variation-settings: "wght" 700;
-	}
-
-	.font-extrabold {
-		font-variation-settings: "wght" 800;
-	}
-
-	.font-black {
-		font-variation-settings: "wght" 900;
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
 	}
 }

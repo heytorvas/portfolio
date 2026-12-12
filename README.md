@@ -21,6 +21,10 @@ both `npm run build` and `npm run start` (the two must match).
   it. Always run `npm run build` first.
 - `npm run lint` — ESLint (next/core-web-vitals)
 - `npm test` — Vitest unit/component/architecture tests
+- `npm run resume` — rebuild `resume/resume.tex` and `public/resume.pdf`
+  from the JSON files. Commit both with the content change. CI recompiles
+  with pinned Tectonic 0.17.0 and fails if either file drifted. The first
+  run downloads the binary into gitignored `.tools/`.
 
 ## Docker
 

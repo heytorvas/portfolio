@@ -1,3 +1,19 @@
+export type ProfileLink = {
+	method: string;
+	label: string;
+	url: string;
+};
+
+export type Profile = {
+	name: string;
+	headline: string;
+	email: string;
+	url: string;
+	location: string | null;
+	skills: string[];
+	links: ProfileLink[];
+};
+
 export type About = {
 	id: string;
 	summary: string;

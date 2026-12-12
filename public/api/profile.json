@@ -1,0 +1,37 @@
+{
+	"name": "Heytor Victor",
+	"headline": "Software Engineer",
+	"email": "heytor@heytor.dev",
+	"url": "https://heytor.dev",
+	"location": null,
+	"skills": [
+		"Python",
+		"FastAPI",
+		"Flask",
+		"Django",
+		"PostgreSQL",
+		"MongoDB",
+		"AWS",
+		"Docker",
+		"Kubernetes",
+		"Airflow",
+		"Spark"
+	],
+	"links": [
+		{
+			"method": "GitHub",
+			"label": "@heytorvas",
+			"url": "https://github.com/heytorvas"
+		},
+		{
+			"method": "LinkedIn",
+			"label": "@heytorvictor",
+			"url": "https://www.linkedin.com/in/heytorvictor/"
+		},
+		{
+			"method": "Telegram",
+			"label": "@heytor",
+			"url": "https://t.me/heytor"
+		}
+	]
+}

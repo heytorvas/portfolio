@@ -1,46 +1,43 @@
+import profileJson from "@/public/api/profile.json";
+import type { Profile } from "@/lib/content/types";
+
 export type ContactMethod = {
 	method: string;
 	link: string;
 	label: string;
 };
 
-export const RESUME_URL =
-	"https://docs.google.com/document/d/1t00DRB2W4SMrxiAJeZmHcxrAqfv43ArJiTRjLwAsLIM/preview";
+export const profile = profileJson as Profile;
+
+export const RESUME_PATH = "/resume.pdf";
+export const RESUME_FILENAME = "Heytor-Victor-Resume.pdf";
+export const CURRICULUM_PATH = "/curriculo.pdf";
+export const CURRICULUM_FILENAME = "Heytor-Victor-Curriculo.pdf";
 
 export const contactMethods: ContactMethod[] = [
 	{
 		method: "Email",
-		link: "mailto:heytor@heytor.dev",
-		label: "heytor@heytor.dev",
+		link: `mailto:${profile.email}`,
+		label: profile.email,
 	},
-	{
-		method: "GitHub",
-		link: "https://github.com/heytorvas",
-		label: "@heytorvas",
-	},
-	{
-		method: "LinkedIn",
-		link: "https://www.linkedin.com/in/heytorvictor/",
-		label: "@heytorvictor",
-	},
-	{
-		method: "Telegram",
-		link: "https://t.me/heytor",
-		label: "@heytor",
-	},
+	...profile.links.map((link) => ({
+		method: link.method,
+		link: link.url,
+		label: link.label,
+	})),
 ];
 
-export const sameAs = [
-	"https://www.github.com/heytorvas",
-	"https://www.linkedin.com/in/heytorvictor/",
-];
+export const sameAs = profile.links
+	.filter((link) => link.method === "GitHub" || link.method === "LinkedIn")
+	.map((link) => link.url);
 
 export const personJsonLd = {
 	"@context": "https://schema.org",
 	"@type": "Person",
-	name: "Heytor Victor",
+	name: profile.name,
 	image: "https://heytor.dev/avatar.jpg",
-	url: "https://heytor.dev",
-	jobTitle: "Software Engineer",
+	url: profile.url,
+	email: profile.email,
+	jobTitle: profile.headline,
 	sameAs,
 } as const;
