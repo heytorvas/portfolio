@@ -53,15 +53,19 @@ export function formatSpan(
 	locale: Locale,
 ): string {
 	const start = parseYearMonth(from);
-	const present = PRESENT[locale];
-	if (!start) return present;
+	if (!start) {
+		throw new Error(`Invalid start date "${from}".`);
+	}
 
+	const present = PRESENT[locale];
 	if (to == null || to === "") {
 		return `${monthYear(start, locale)} ${DASH} ${present}`;
 	}
 
 	const end = parseYearMonth(to);
-	if (!end) return `${monthYear(start, locale)} ${DASH} ${present}`;
+	if (!end) {
+		throw new Error(`Invalid end date "${to}".`);
+	}
 
 	if (start.year === end.year) {
 		return `${SHORT_MONTHS[locale][start.month - 1]} ${DASH} ${SHORT_MONTHS[locale][end.month - 1]} ${end.year}`;

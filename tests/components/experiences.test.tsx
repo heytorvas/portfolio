@@ -1,10 +1,15 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import Experiences from "@/app/components/experiences";
+import { LensPanel } from "@/app/components/lens";
 
 describe("Experiences", () => {
 	it("renders companies and Present for current role", () => {
-		render(<Experiences />);
+		const { container } = render(<Experiences />);
+		for (const time of container.querySelectorAll("time")) {
+			expect(time.className).toContain("text-meta");
+			expect(time.hasAttribute("datetime")).toBe(false);
+		}
 		expect(screen.getByRole("tablist")).toHaveClass("flex-nowrap");
 		expect(screen.getByRole("tablist")).not.toHaveClass("flex-wrap");
 		for (const article of screen.getAllByRole("article")) {
@@ -24,6 +29,22 @@ describe("Experiences", () => {
 			4,
 		);
 		expect(screen.getAllByText("Python").length).toBeGreaterThan(0);
+		expect(screen.getAllByText("Python")[0]?.className).toContain("text-body-sm");
+		expect(
+			screen.getByText(
+				"Desenvolvimento de uma ferramenta interna de custos e lucros.",
+			),
+		).toBeInTheDocument();
 		expect(screen.queryByText("Scrum")).not.toBeInTheDocument();
+	});
+
+	it("requires lens panels to sit inside the switch", () => {
+		expect(() =>
+			render(
+				<LensPanel variant="everyone">
+					<p>Outside</p>
+				</LensPanel>,
+			),
+		).toThrow(/LensRoot/);
 	});
 });

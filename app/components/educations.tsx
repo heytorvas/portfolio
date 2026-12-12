@@ -16,9 +16,10 @@ const Educations = ({ locale = "pt" }: { locale?: Locale }) => {
 			<div className="flex flex-col border-t border-outline-variant md:grid md:grid-cols-2 md:gap-x-8 md:pt-4">
 				{educations.map((education) => {
 					const line = educationCopy[education.id]?.[locale];
-					const school = line?.school ?? education.school;
-					const degree =
-						line?.degree ?? `${education.degree} in ${education.course}`;
+					if (!line) {
+						throw new Error(`Missing education copy for ${education.id}.`);
+					}
+					const { school, degree } = line;
 
 					return (
 						<article
@@ -31,10 +32,7 @@ const Educations = ({ locale = "pt" }: { locale?: Locale }) => {
 									<h3 className="font-display text-title text-on-surface">
 										{school}
 									</h3>
-									<time
-										dateTime={education.date_from}
-										className="font-mono text-meta tabular-nums whitespace-nowrap text-on-surface-variant"
-									>
+									<time className="font-mono text-meta tabular-nums whitespace-nowrap text-on-surface-variant">
 										{formatSpan(
 											education.date_from,
 											education.date_to,

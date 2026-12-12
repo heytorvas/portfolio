@@ -31,11 +31,10 @@ export type EditorialExperience = {
 	stack: string[];
 };
 
-function experienceCopy(id: string, locale: "en" | "pt"): ExperienceCopy {
-	const source = locale === "en" ? english.experiences : portuguese.experiences;
-	const item = (source as Record<string, ExperienceCopy>)[id];
+function portugueseExperience(id: string): ExperienceCopy {
+	const item = (portuguese.experiences as Record<string, ExperienceCopy>)[id];
 	if (!item) {
-		throw new Error(`Missing ${locale} experience copy for ${id}.`);
+		throw new Error(`Missing Portuguese experience copy for ${id}.`);
 	}
 	return item;
 }
@@ -51,7 +50,7 @@ function projectCopy(item: ExperienceCopy, name: string, id: string): ProjectCop
 export const editorialExperiences: Record<string, EditorialExperience> =
 	Object.fromEntries(
 		Object.entries(english.experiences).map(([id, item]) => {
-			const translated = experienceCopy(id, "pt");
+			const translated = portugueseExperience(id);
 			return [
 				id,
 				{

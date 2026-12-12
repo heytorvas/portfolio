@@ -44,21 +44,16 @@ function ExperienceArticle({
 	stackLabel: string;
 }) {
 	const editorial = editorialExperiences[experience.id];
-	const role = editorial?.role[locale] ?? experience.details[0]?.role ?? "";
-	const projects = editorial
-		? editorial.projects.map((project) => ({
-				name: project.name,
-				everyone: project.everyone[locale],
-				engineers: project.engineers[locale],
-			}))
-		: experience.details.flatMap((detail) =>
-				detail.description.map((line) => ({
-					name: detail.project,
-					everyone: line,
-					engineers: line,
-				})),
-			);
-	const stack = editorial?.stack ?? experience.stack;
+	if (!editorial) {
+		throw new Error(`Missing editorial copy for ${experience.id}.`);
+	}
+	const role = editorial.role[locale];
+	const projects = editorial.projects.map((project) => ({
+		name: project.name,
+		everyone: project.everyone[locale],
+		engineers: project.engineers[locale],
+	}));
+	const stack = editorial.stack;
 	const current = experience.date_to == null;
 
 	return (
@@ -70,7 +65,6 @@ function ExperienceArticle({
 						{experience.company}
 					</h3>
 					<time
-						dateTime={experience.date_from}
 						className={cn(
 							"font-mono text-meta whitespace-nowrap tabular-nums md:order-3 md:pt-1",
 							current ? "text-secondary" : "text-on-surface-variant",
