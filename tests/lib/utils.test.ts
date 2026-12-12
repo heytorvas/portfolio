@@ -11,5 +11,6 @@ describe("cn", () => {
 		expect(cn("text-body-sm", "text-on-surface-variant")).toBe(
 			"text-body-sm text-on-surface-variant",
 		);
+		expect(cn("text-meta", "text-secondary")).toBe("text-meta text-secondary");
 	});
 });
