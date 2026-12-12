@@ -7,7 +7,7 @@ export function Badge({ className, ...props }: BadgeProps) {
 	return (
 		<div
 			className={cn(
-				"inline-flex items-center rounded-md border border-transparent bg-slate-900 px-2.5 py-0.5 text-xs font-semibold text-white",
+				"inline-flex items-center rounded-[6px] bg-surface-low px-2 py-0.5 font-mono text-body-sm text-on-surface-variant dark:bg-surface-mid",
 				className,
 			)}
 			{...props}

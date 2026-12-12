@@ -5,9 +5,12 @@ import Educations from "@/app/components/educations";
 describe("Educations", () => {
 	it("renders schools", () => {
 		render(<Educations />);
+		const articles = screen.getAllByRole("article");
+		expect(articles[0]).toHaveClass("border-b");
+		expect(articles.at(-1)).toHaveClass("last:border-b-0");
 		expect(screen.getByText(/UNICV/)).toBeInTheDocument();
 		expect(
-			screen.getByText(/State of Tocantins University/),
+			screen.getByText(/Universidade Estadual do Tocantins/),
 		).toBeInTheDocument();
 	});
 });
