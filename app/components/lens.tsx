@@ -3,6 +3,7 @@
 import {
 	createContext,
 	useContext,
+	useId,
 	useRef,
 	useState,
 	type KeyboardEvent,
@@ -15,7 +16,7 @@ type Lens = "everyone" | "engineers";
 
 type LensState = { lens: Lens; motion: boolean };
 
-const LensContext = createContext<LensState>({ lens: "everyone", motion: false });
+const LensContext = createContext<LensState | null>(null);
 
 type LensRootProps = {
 	heading: string;
@@ -36,6 +37,7 @@ export function LensRoot({
 }: LensRootProps) {
 	const [lens, setLens] = useState<Lens>("everyone");
 	const [motion, setMotion] = useState(false);
+	const regionId = useId();
 	const everyoneRef = useRef<HTMLButtonElement>(null);
 	const engineersRef = useRef<HTMLButtonElement>(null);
 
@@ -79,6 +81,7 @@ export function LensRoot({
 					<LensTab
 						buttonRef={everyoneRef}
 						id="lens-tab-everyone"
+						controls={regionId}
 						selected={lens === "everyone"}
 						onSelect={() => select("everyone")}
 					>
@@ -87,6 +90,7 @@ export function LensRoot({
 					<LensTab
 						buttonRef={engineersRef}
 						id="lens-tab-engineers"
+						controls={regionId}
 						selected={lens === "engineers"}
 						onSelect={() => select("engineers")}
 					>
@@ -94,19 +98,23 @@ export function LensRoot({
 					</LensTab>
 				</div>
 			</div>
-			{children}
+			<div id={regionId} className="flex flex-col gap-6">
+				{children}
+			</div>
 		</LensContext.Provider>
 	);
 }
 
 function LensTab({
 	id,
+	controls,
 	selected,
 	onSelect,
 	buttonRef,
 	children,
 }: {
 	id: string;
+	controls: string;
 	selected: boolean;
 	onSelect: () => void;
 	buttonRef: RefObject<HTMLButtonElement | null>;
@@ -119,6 +127,7 @@ function LensTab({
 			type="button"
 			role="tab"
 			aria-selected={selected}
+			aria-controls={controls}
 			tabIndex={selected ? 0 : -1}
 			onClick={onSelect}
 			className={cn(
@@ -140,13 +149,15 @@ export function LensPanel({
 	variant: Lens;
 	children: ReactNode;
 }) {
-	const { lens, motion } = useContext(LensContext);
+	const value = useContext(LensContext);
+	if (!value) {
+		throw new Error("LensPanel must be rendered inside LensRoot.");
+	}
+	const { lens, motion } = value;
 	const hidden = lens !== variant;
 
 	return (
 		<div
-			role="tabpanel"
-			aria-labelledby={`lens-tab-${variant}`}
 			hidden={hidden}
 			className={cn(
 				"flex flex-col gap-4 border-l border-outline-variant pl-4",
