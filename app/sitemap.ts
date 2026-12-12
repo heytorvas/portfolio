@@ -1,46 +1,44 @@
 import type { MetadataRoute } from "next";
+import { localePath, type Locale, type SitePage } from "@/lib/content/locale";
+import { profile } from "@/lib/content/profile";
 
-const alternates = {
-	languages: {
-		"pt-BR": "https://heytor.dev/",
-		en: "https://heytor.dev/en",
-		"x-default": "https://heytor.dev/",
-	},
-};
+function absolute(locale: Locale, page: SitePage): string {
+	return new URL(localePath(locale, page), profile.url).href;
+}
 
-const contactAlternates = {
-	languages: {
-		"pt-BR": "https://heytor.dev/contact",
-		en: "https://heytor.dev/en/contact",
-		"x-default": "https://heytor.dev/contact",
-	},
-};
+function languages(page: SitePage): Record<string, string> {
+	return {
+		"pt-BR": absolute("pt", page),
+		en: absolute("en", page),
+		"x-default": absolute("pt", page),
+	};
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
 	return [
 		{
-			url: "https://heytor.dev/",
+			url: absolute("pt", "home"),
 			changeFrequency: "monthly",
 			priority: 1,
-			alternates,
+			alternates: { languages: languages("home") },
 		},
 		{
-			url: "https://heytor.dev/en",
+			url: absolute("en", "home"),
 			changeFrequency: "monthly",
 			priority: 0.9,
-			alternates,
+			alternates: { languages: languages("home") },
 		},
 		{
-			url: "https://heytor.dev/contact",
+			url: absolute("pt", "contact"),
 			changeFrequency: "yearly",
 			priority: 0.6,
-			alternates: contactAlternates,
+			alternates: { languages: languages("contact") },
 		},
 		{
-			url: "https://heytor.dev/en/contact",
+			url: absolute("en", "contact"),
 			changeFrequency: "yearly",
 			priority: 0.5,
-			alternates: contactAlternates,
+			alternates: { languages: languages("contact") },
 		},
 	];
 }

@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { localePath } from "@/lib/content/locale";
 import { messages } from "@/lib/content/messages";
+import { profile } from "@/lib/content/profile";
 import { getRequestLocale } from "@/lib/request-locale";
 
 export async function generateMetadata(): Promise<Metadata> {
 	const t = messages[await getRequestLocale()];
 
 	return {
-		title: `${t.notFoundTitle} — Heytor Victor`,
+		title: `${t.notFoundTitle} — ${profile.name}`,
 		robots: { index: false, follow: false },
 	};
 }

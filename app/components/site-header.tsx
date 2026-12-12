@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { IconArrow, IconClose, IconGlobe, IconMenu } from "@/app/components/icons";
 import { ThemeToggle } from "@/app/components/theme-toggle";
 import { TricolorMark } from "@/app/components/tricolor-mark";
@@ -21,6 +21,7 @@ import {
 	CURRICULUM_PATH,
 	RESUME_FILENAME,
 	RESUME_PATH,
+	profile,
 } from "@/lib/content/profile";
 import { cn } from "@/lib/utils";
 
@@ -50,7 +51,7 @@ function HeaderActions({
 	const resumePath = locale === "pt" ? CURRICULUM_PATH : RESUME_PATH;
 	const resumeFile = locale === "pt" ? CURRICULUM_FILENAME : RESUME_FILENAME;
 
-	function onLanguageClick(event: React.MouseEvent<HTMLAnchorElement>) {
+	function onLanguageClick(event: MouseEvent<HTMLAnchorElement>) {
 		if (
 			event.button !== 0 ||
 			event.metaKey ||
@@ -197,7 +198,7 @@ export function SiteHeader() {
 				<div className="flex shrink-0 items-center gap-2">
 					<Link
 						href={localePath(locale, "home")}
-						aria-label="Heytor Victor"
+						aria-label={profile.name}
 						aria-current={onHome ? "page" : undefined}
 						className="font-display text-title text-on-surface"
 					>
@@ -210,7 +211,7 @@ export function SiteHeader() {
 					type="button"
 					className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-outline-variant text-on-surface-variant transition-colors duration-150 ease-out hover:text-on-surface md:hidden"
 					aria-expanded={open}
-					aria-controls="site-menu"
+					aria-controls={open ? "site-menu" : undefined}
 					aria-label={open ? t.menuClose : t.menuOpen}
 					onClick={() => setOpen((value) => !value)}
 				>

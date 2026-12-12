@@ -1,6 +1,6 @@
 import { CopyEmail } from "@/app/components/copy-email";
 import { IconOut } from "@/app/components/icons";
-import type { Locale } from "@/lib/content/locale";
+import { htmlLang, type Locale } from "@/lib/content/locale";
 import { messages } from "@/lib/content/messages";
 import { contactMethods, profile } from "@/lib/content/profile";
 
@@ -11,7 +11,7 @@ export function ContactView({ locale }: { locale: Locale }) {
 		<main
 			id="content"
 			tabIndex={-1}
-			lang={locale === "pt" ? "pt-BR" : "en"}
+			lang={htmlLang(locale)}
 			className="mx-auto flex w-full max-w-[960px] flex-1 flex-col gap-8 px-6 pt-8 pb-12 outline-none md:px-8 md:pb-16"
 		>
 			<section className="flex flex-col gap-4 border-b border-outline-variant pb-6 md:pb-8">
