@@ -5,7 +5,7 @@ const About = ({ locale = "pt" }: { locale?: Locale }) => {
 	const t = messages[locale];
 
 	return (
-		<section className="flex flex-col gap-4 border-b border-outline-variant pb-8 md:pb-12">
+		<section className="flex flex-col gap-4 pb-8 md:pb-12">
 			<div className="flex flex-col gap-1">
 				<h1 className="text-balance font-display text-display-sm text-on-surface md:text-display">
 					{t.heroTitle}
