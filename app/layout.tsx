@@ -3,10 +3,12 @@ import "./assets/globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import type { ReactNode } from "react";
 import { LocaleEnter } from "@/app/components/locale-enter";
 import { SiteFooter } from "@/app/components/site-footer";
 import { SiteHeader, SkipLink } from "@/app/components/site-header";
 import { TricolorBar } from "@/app/components/tricolor-bar";
+import { htmlLang } from "@/lib/content/locale";
 import { messages } from "@/lib/content/messages";
 import { personJsonLd, profile } from "@/lib/content/profile";
 import { cn } from "@/lib/utils";
@@ -44,18 +46,18 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-	metadataBase: new URL("https://heytor.dev"),
+	metadataBase: new URL(profile.url),
 	title: {
 		default: messages.pt.metaTitle,
 		template: "%s",
 	},
 	description: messages.pt.metaDescription,
-	authors: [{ name: "Heytor Victor", url: "https://heytor.dev" }],
-	creator: "Heytor Victor",
+	authors: [{ name: profile.name, url: profile.url }],
+	creator: profile.name,
 	openGraph: {
 		title: messages.pt.metaTitle,
 		locale: "pt_BR",
-		siteName: "Heytor Victor",
+		siteName: profile.name,
 		type: "website",
 		images: [
 			{
@@ -75,7 +77,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({
 	children,
 }: {
-	children: React.ReactNode;
+	children: ReactNode;
 }) {
 	const locale = await getRequestLocale();
 	const copy = messages[locale];
@@ -89,7 +91,7 @@ export default async function RootLayout({
 
 	return (
 		<html
-			lang={locale === "pt" ? "pt-BR" : "en"}
+			lang={htmlLang(locale)}
 			suppressHydrationWarning
 			className={cn(inter.variable, jakarta.variable, mono.variable)}
 		>

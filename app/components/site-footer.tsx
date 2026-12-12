@@ -2,6 +2,7 @@
 
 import { useSiteLocale } from "@/app/components/use-site-locale";
 import { messages } from "@/lib/content/messages";
+import { profile } from "@/lib/content/profile";
 
 export function SiteFooter() {
 	const { locale } = useSiteLocale();
@@ -17,7 +18,7 @@ export function SiteFooter() {
 						Copyright © {year} / {rights}
 					</span>
 				</p>
-				<p className="text-label-sm text-on-surface">Heytor Victor</p>
+				<p className="text-label-sm text-on-surface">{profile.name}</p>
 			</div>
 		</footer>
 	);

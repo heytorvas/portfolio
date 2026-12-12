@@ -14,7 +14,7 @@ describe("open graph asset", () => {
 		);
 
 		expect(layout).toContain('url: "/og.png"');
-		expect(layout).toContain("Heytor Victor");
+		expect(layout).toContain("profile.name");
 		expect(layout).not.toContain("Alex Pate");
 	});
 

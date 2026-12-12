@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { type Locale, type SitePage, localePath } from "@/lib/content/locale";
 import { messages } from "@/lib/content/messages";
+import { profile } from "@/lib/content/profile";
 
 export function pageMetadata(locale: Locale, page: SitePage): Metadata {
 	const copy = messages[locale];
@@ -25,7 +26,7 @@ export function pageMetadata(locale: Locale, page: SitePage): Metadata {
 			description,
 			url: path,
 			type: "website",
-			siteName: "Heytor Victor",
+			siteName: profile.name,
 			locale: locale === "pt" ? "pt_BR" : "en_US",
 			alternateLocale: locale === "pt" ? ["en_US"] : ["pt_BR"],
 			images: [

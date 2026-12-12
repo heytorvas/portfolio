@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, type MouseEvent } from "react";
 import { IconMoon, IconSun } from "@/app/components/icons";
 import {
 	animateThemeReveal,
@@ -45,7 +45,7 @@ export function ThemeToggle({ toDark, toLight }: ThemeToggleProps) {
 		paintTheme(readDark());
 	}, []);
 
-	function onClick(event: React.MouseEvent<HTMLButtonElement>) {
+	function onClick(event: MouseEvent<HTMLButtonElement>) {
 		const next = !document.documentElement.classList.contains("dark");
 		const update = () => applyTheme(next);
 		const transition = startRootTransition(update);
