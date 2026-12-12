@@ -19,8 +19,17 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+      - name: Install poppler
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Cache Tectonic
+        uses: actions/cache@v4
+        with:
+          path: .tools/tectonic
+          key: tectonic-0.17.0-linux-x64
       - run: npm run lint
       - run: npm test
+      - run: npm run resume
+      - run: git diff --exit-code -- public/resume.pdf public/curriculo.pdf resume/resume.tex resume/curriculo.tex
       - run: npm run build
 
   vuln-image:
