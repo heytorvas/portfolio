@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { about } from "@/lib/content/about";
+import about from "@/public/api/about.json";
 import { experiences } from "@/lib/content/experiences";
 import { educations } from "@/lib/content/educations";
 
