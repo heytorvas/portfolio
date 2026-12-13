@@ -1,20 +1,28 @@
 [
 	{
-		"id": "1b4db6e2-0eed-4e06-8852-a3c133e46a1c",
+		"logo": "/logos/unicv.png",
 		"date_from": "2023-07",
 		"date_to": "2023-10",
-		"degree": "Postgraduate Degree",
-		"school": "UNICV",
-		"course": "Data Science and Big Data",
-		"logo": "/logos/unicv.png"
+		"school": {
+			"en": "UNICV",
+			"pt": "UNICV"
+		},
+		"degree": {
+			"en": "Postgraduate Degree in Data Science and Big Data",
+			"pt": "Pós-graduação em Ciência de Dados e Big Data"
+		}
 	},
 	{
-		"id": "72965b55-aff4-4ea9-88c5-630f8ac25fd6",
+		"logo": "/logos/unitins.png",
 		"date_from": "2018-02",
 		"date_to": "2021-12",
-		"degree": "Bachelor Degree",
-		"school": "State of Tocantins University",
-		"course": "Information Systems",
-		"logo": "/logos/unitins.png"
+		"school": {
+			"en": "State of Tocantins University",
+			"pt": "Universidade Estadual do Tocantins"
+		},
+		"degree": {
+			"en": "Bachelor Degree in Information Systems",
+			"pt": "Bacharelado em Sistemas de Informação"
+		}
 	}
 ]

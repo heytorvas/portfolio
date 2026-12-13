@@ -1,127 +1,131 @@
 [
 	{
-		"id": "7da25f8b-3500-4a77-bbfd-983f6cdc98c6",
+		"company": "Objective",
+		"logo": "/logos/objective.png",
 		"date_from": "2024-04",
 		"date_to": null,
-		"company": "Objective",
-		"stack": [
-			"Python",
-			"Flask",
-			"FastAPI",
-			"PostgreSQL",
-			"MySQL",
-			"DynamoDB",
-			"AWS",
-			"Docker",
-			"Scrum",
-			"XP"
-		],
-		"details": [
+		"role": {
+			"en": "Software Engineer",
+			"pt": "Engenheiro de Software"
+		},
+		"stack": ["Python", "Flask", "FastAPI", "PostgreSQL", "MySQL", "DynamoDB", "AWS", "Docker"],
+		"projects": [
 			{
-				"role": "Software Engineer",
-				"project": "Pricing Tool, P&S and Anonymous",
-				"description": [
-					"Development of an internal tool for price costs and profits",
-					"Development of an internal tool for validate sanctioned and politically exposed people",
-					"Development of an internal tool for data anonymization in accordance with information security standards and policies"
-				]
+				"name": "Pricing Tool",
+				"everyone": {
+					"en": "Internal platform that calculates product costs and profit margins accurately across teams.",
+					"pt": "Plataforma interna que calcula custos e margens de lucro com precisão entre equipes."
+				},
+				"engineers": {
+					"en": "Development of an internal tool for product costs and profits.",
+					"pt": "Desenvolvimento de uma ferramenta interna de custos e lucros."
+				}
+			},
+			{
+				"name": "P&S",
+				"everyone": {
+					"en": "Automated compliance screening to validate sanctioned and politically exposed individuals.",
+					"pt": "Triagem automatizada de conformidade para validar pessoas sancionadas e politicamente expostas."
+				},
+				"engineers": {
+					"en": "Development of an internal tool to validate sanctioned and politically exposed people.",
+					"pt": "Desenvolvimento de uma ferramenta interna para validar pessoas sancionadas e politicamente expostas."
+				}
+			},
+			{
+				"name": "Anonymous",
+				"everyone": {
+					"en": "Data anonymization service protecting sensitive customer records under information security policies.",
+					"pt": "Serviço de anonimização protegendo dados sensíveis conforme políticas de segurança da informação."
+				},
+				"engineers": {
+					"en": "Development of an internal tool for data anonymization in accordance with information security standards and policies.",
+					"pt": "Desenvolvimento de uma ferramenta interna de anonimização de dados conforme normas e políticas de segurança da informação."
+				}
 			}
-		],
-		"logo": "/logos/objective.png"
+		]
 	},
 	{
-		"id": "eb142ff1-288e-4607-93d4-f4fbc89d53b7",
+		"company": "idwall",
+		"logo": "/logos/idwall.png",
 		"date_from": "2022-03",
 		"date_to": "2024-04",
-		"company": "idwall",
-		"stack": [
-			"Python",
-			"FastAPI",
-			"MongoDB",
-			"PostgreSQL",
-			"Docker",
-			"Kubernetes",
-			"Airflow",
-			"Spark",
-			"GCS",
-			"AWS",
-			"BigQuery",
-			"Databricks",
-			"Scrum",
-			"Kanban",
-			"GitLab"
-		],
-		"details": [
+		"role": {
+			"en": "Software Engineer",
+			"pt": "Engenheiro de Software"
+		},
+		"stack": ["Python", "FastAPI", "Kubernetes", "Airflow", "Spark", "BigQuery", "Databricks", "AWS / GCS"],
+		"projects": [
 			{
-				"role": "Software Engineer",
-				"project": "Facelink, FaceMatch, Liveness and Onlylabels",
-				"description": [
-					"Development of a tool to facial biometric validation by selfie (a photo) and taxpayer identification number (CPF)",
-					"Development of a tool to authentication by facial recognition",
-					"Development of an image labeling internal tool"
-				]
+				"name": "Facelink & FaceMatch",
+				"everyone": {
+					"en": "Facial biometric validation matching a user’s selfie against their taxpayer ID (CPF) to prevent identity fraud.",
+					"pt": "Validação biométrica facial comparando a selfie do usuário com seu CPF para prevenir fraudes."
+				},
+				"engineers": {
+					"en": "Development of a facial biometric validation tool using a selfie and the taxpayer identification number (CPF).",
+					"pt": "Desenvolvimento de uma ferramenta de validação biométrica facial por selfie e CPF."
+				}
+			},
+			{
+				"name": "Liveness & Onlylabels",
+				"everyone": {
+					"en": "Facial recognition authentication and an internal image-labeling platform used to train vision models.",
+					"pt": "Autenticação por reconhecimento facial e plataforma interna de rotulagem de imagens para treinar modelos."
+				},
+				"engineers": {
+					"en": "Development of an authentication tool based on facial recognition. Development of an internal image-labeling tool.",
+					"pt": "Desenvolvimento de uma ferramenta de autenticação por reconhecimento facial. Desenvolvimento de uma ferramenta interna de rotulagem de imagens."
+				}
 			}
-		],
-		"logo": "/logos/idwall.png"
+		]
 	},
 	{
-		"id": "1f05a162-e21b-4977-a6a9-61f759aaa204",
+		"company": "Zetta",
+		"logo": "/logos/zetta.png",
 		"date_from": "2021-01",
 		"date_to": "2022-03",
-		"company": "Zetta",
-		"stack": [
-			"Python",
-			"Flask",
-			"Django",
-			"Selenium",
-			"BeautifulSoup",
-			"RabbitMQ",
-			"Redis",
-			"PostgreSQL",
-			"Postgis",
-			"Angular",
-			"Docker",
-			"Scrum",
-			"XP",
-			"GitLab"
-		],
-		"details": [
+		"role": {
+			"en": "Data Scientist",
+			"pt": "Cientista de Dados"
+		},
+		"stack": ["Python", "Flask", "Django", "RabbitMQ", "Redis", "PostGIS", "Angular"],
+		"projects": [
 			{
-				"role": "Data Scientist",
-				"project": "MPF, VALE and MVPOWER",
-				"description": [
-					"Development of ETLs to data extraction and APIs to data visualization by message broker",
-					"Development of portal using Geonode to maps, layers and documents visualization"
-				]
+				"name": "MPF, VALE & MVPOWER",
+				"everyone": {
+					"en": "Automated data collection and delivered interactive geographic portals so teams could explore maps, layers, and public documents in real time.",
+					"pt": "Automatizei a coleta de dados e entreguei portais geográficos interativos para explorar mapas, camadas e documentos em tempo real."
+				},
+				"engineers": {
+					"en": "Development of ETLs for data extraction and visualization APIs using a message broker. Development of a GeoNode portal for maps, layers, and documents.",
+					"pt": "Desenvolvimento de ETLs para extração de dados e APIs de visualização com message broker. Desenvolvimento de um portal com GeoNode para visualização de mapas, camadas e documentos."
+				}
 			}
-		],
-		"logo": "/logos/zetta.png"
+		]
 	},
 	{
-		"id": "829bb502-0c10-45b4-830a-c9847c2d255d",
+		"company": "ESC",
+		"logo": "/logos/esc.png",
 		"date_from": "2019-10",
 		"date_to": "2020-10",
-		"company": "ESC",
-		"stack": [
-			"Python",
-			"Django",
-			"Selenium",
-			"BeautifulSoup",
-			"PostgreSQL",
-			"Angular",
-			"Scrum",
-			"GitLab"
-		],
-		"details": [
+		"role": {
+			"en": "Data Engineer",
+			"pt": "Engenheiro de Dados"
+		},
+		"stack": ["Python", "Django", "Selenium", "BeautifulSoup", "PostgreSQL", "Angular"],
+		"projects": [
 			{
-				"role": "Data Engineer",
-				"project": "TCE/TO",
-				"description": [
-					"Scraping, by ETLs, of the expenses of the transparency portals of the city halls and town halls of Tocantins municipalities",
-					"Development of a statistics dashboard about organizations using APIs"
-				]
+				"name": "TCE/TO",
+				"everyone": {
+					"en": "Collected municipal spending records from city transparency portals and turned them into clear public statistics dashboards.",
+					"pt": "Coletei dados de despesas municipais em portais da transparência e transformei em painéis públicos de estatísticas."
+				},
+				"engineers": {
+					"en": "ETL scraping of expenses from the transparency portals of Tocantins municipalities. Development of a statistics dashboard about organizations, using APIs.",
+					"pt": "Coleta, por ETLs, das despesas nos portais de transparência das prefeituras dos municípios do Tocantins. Desenvolvimento de um painel de estatísticas sobre organizações, usando APIs."
+				}
 			}
-		],
-		"logo": "/logos/esc.png"
+		]
 	}
 ]

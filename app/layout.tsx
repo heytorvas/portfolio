@@ -11,6 +11,7 @@ import { TricolorBar } from "@/app/components/tricolor-bar";
 import { htmlLang } from "@/lib/content/locale";
 import { messages } from "@/lib/content/messages";
 import { personJsonLd, profile } from "@/lib/content/profile";
+import { skills } from "@/lib/content/skills";
 import { cn } from "@/lib/utils";
 import { getRequestLocale } from "@/lib/request-locale";
 import { themeBootScript } from "@/lib/theme-script";
@@ -83,10 +84,10 @@ export default async function RootLayout({
 	const copy = messages[locale];
 	const jsonLd = {
 		...personJsonLd,
-		jobTitle: copy.jobTitle,
+		jobTitle: profile.headline[locale],
 		description: copy.metaDescription,
 		knowsLanguage: ["pt-BR", "en"],
-		knowsAbout: profile.skills,
+		knowsAbout: skills,
 	};
 
 	return (

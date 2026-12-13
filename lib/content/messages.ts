@@ -7,7 +7,6 @@ export type Messages = {
 	metaDescription: string;
 	contactMetaTitle: string;
 	contactMetaDescription: string;
-	jobTitle: string;
 	skip: string;
 	navContact: string;
 	navResume: string;
@@ -21,7 +20,6 @@ export type Messages = {
 	eggShow: string;
 	eggHide: string;
 	heroTitle: string;
-	heroBio: string;
 	expHeading: string;
 	lensLabel: string;
 	lensEveryone: string;

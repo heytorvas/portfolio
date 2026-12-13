@@ -1,22 +1,12 @@
 {
 	"name": "Heytor Victor",
-	"headline": "Software Engineer",
+	"headline": {
+		"en": "Software Engineer",
+		"pt": "Engenheiro de Software"
+	},
 	"email": "heytor@heytor.dev",
 	"url": "https://heytor.dev",
 	"location": null,
-	"skills": [
-		"Python",
-		"FastAPI",
-		"Flask",
-		"Django",
-		"PostgreSQL",
-		"MongoDB",
-		"AWS",
-		"Docker",
-		"Kubernetes",
-		"Airflow",
-		"Spark"
-	],
 	"links": [
 		{
 			"method": "GitHub",
