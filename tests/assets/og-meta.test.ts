@@ -18,10 +18,10 @@ describe("open graph asset", () => {
 		expect(layout).not.toContain("Alex Pate");
 	});
 
-	it("keeps og.png reasonably compressed", () => {
-		const size = readFileSync(
-			path.join(process.cwd(), "public/og.png"),
-		).byteLength;
-		expect(size).toBeLessThan(200_000);
+	it("keeps og.png at the share size and under 200KB", () => {
+		const image = readFileSync(path.join(process.cwd(), "public/og.png"));
+		expect(image.readUInt32BE(16)).toBe(1200);
+		expect(image.readUInt32BE(20)).toBe(630);
+		expect(image.byteLength).toBeLessThan(200_000);
 	});
 });
