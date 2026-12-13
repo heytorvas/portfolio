@@ -1,5 +1,7 @@
+import { about } from "@/lib/content/about";
 import type { Locale } from "@/lib/content/locale";
 import { messages } from "@/lib/content/messages";
+import { profile } from "@/lib/content/profile";
 
 const About = ({ locale = "pt" }: { locale?: Locale }) => {
 	const t = messages[locale];
@@ -11,11 +13,11 @@ const About = ({ locale = "pt" }: { locale?: Locale }) => {
 					{t.heroTitle}
 				</h1>
 				<p className="text-balance font-display text-headline-sm text-secondary md:text-headline">
-					{t.jobTitle}
+					{profile.headline[locale]}
 				</p>
 			</div>
 			<p className="max-w-prose text-pretty text-body-sm text-on-surface-variant md:text-body">
-				{t.heroBio}
+				{about.everyone[locale]}
 			</p>
 		</section>
 	);

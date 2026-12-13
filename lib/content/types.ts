@@ -1,3 +1,8 @@
+export type Localized = {
+	en: string;
+	pt: string;
+};
+
 export type ProfileLink = {
 	method: string;
 	label: string;
@@ -6,41 +11,38 @@ export type ProfileLink = {
 
 export type Profile = {
 	name: string;
-	headline: string;
+	headline: Localized;
 	email: string;
 	url: string;
 	location: string | null;
-	skills: string[];
 	links: ProfileLink[];
 };
 
 export type About = {
-	id: string;
-	summary: string;
+	everyone: Localized;
+	engineers: Localized;
 };
 
-export type ExperienceDetail = {
-	role: string;
-	project: string;
-	description: string[];
+export type ExperienceProject = {
+	name: string;
+	everyone: Localized;
+	engineers: Localized;
 };
 
 export type Experience = {
-	id: string;
+	company: string;
+	logo: string;
 	date_from: string;
 	date_to: string | null;
-	company: string;
+	role: Localized;
 	stack: string[];
-	details: ExperienceDetail[];
-	logo: string;
+	projects: ExperienceProject[];
 };
 
 export type Education = {
-	id: string;
+	logo: string;
 	date_from: string;
 	date_to: string;
-	degree: string;
-	school: string;
-	course: string;
-	logo: string;
+	school: Localized;
+	degree: Localized;
 };

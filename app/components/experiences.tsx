@@ -2,7 +2,6 @@ import { Badge } from "@/app/components/badge";
 import { Emblem } from "@/app/components/emblem";
 import { LensPanel, LensRoot } from "@/app/components/lens";
 import { formatSpan } from "@/lib/content/dates";
-import { editorialExperiences } from "@/lib/content/editorial";
 import { experiences } from "@/lib/content/experiences";
 import type { Locale } from "@/lib/content/locale";
 import { messages } from "@/lib/content/messages";
@@ -23,7 +22,7 @@ const Experiences = ({ locale = "pt" }: { locale?: Locale }) => {
 			>
 				{experiences.map((experience) => (
 					<ExperienceArticle
-						key={experience.id}
+						key={experience.company}
 						experience={experience}
 						locale={locale}
 						stackLabel={t.stackLabel}
@@ -43,17 +42,6 @@ function ExperienceArticle({
 	locale: Locale;
 	stackLabel: string;
 }) {
-	const editorial = editorialExperiences[experience.id];
-	if (!editorial) {
-		throw new Error(`Missing editorial copy for ${experience.id}.`);
-	}
-	const role = editorial.role[locale];
-	const projects = editorial.projects.map((project) => ({
-		name: project.name,
-		everyone: project.everyone[locale],
-		engineers: project.engineers[locale],
-	}));
-	const stack = editorial.stack;
 	const current = experience.date_to == null;
 
 	return (
@@ -73,28 +61,26 @@ function ExperienceArticle({
 						{formatSpan(experience.date_from, experience.date_to, locale)}
 					</time>
 					<p className="basis-full text-label text-on-surface-variant md:order-2 md:basis-auto">
-						{role}
+						{experience.role[locale]}
 					</p>
 				</div>
 			</div>
 			<div className="md:col-span-7">
 				<LensPanel variant="everyone">
 					<ProjectList
-						projects={projects.map((project) => ({
-							name: project.name,
-							text: project.everyone,
-						}))}
+						projects={experience.projects}
+						locale={locale}
+						audience="everyone"
 					/>
 				</LensPanel>
 				<LensPanel variant="engineers">
 					<ProjectList
-						projects={projects.map((project) => ({
-							name: project.name,
-							text: project.engineers,
-						}))}
+						projects={experience.projects}
+						locale={locale}
+						audience="engineers"
 					/>
 					<ul aria-label={stackLabel} className="flex flex-wrap gap-1 pt-1">
-						{stack.map((tech) => (
+						{experience.stack.map((tech) => (
 							<li key={tech}>
 								<Badge>{tech}</Badge>
 							</li>
@@ -108,8 +94,12 @@ function ExperienceArticle({
 
 function ProjectList({
 	projects,
+	locale,
+	audience,
 }: {
-	projects: { name: string; text: string }[];
+	projects: Experience["projects"];
+	locale: Locale;
+	audience: "everyone" | "engineers";
 }) {
 	return (
 		<div className="flex flex-col gap-4">
@@ -117,7 +107,7 @@ function ProjectList({
 				<div key={project.name} className="flex flex-col gap-1">
 					<h4 className="text-label text-on-surface">{project.name}</h4>
 					<p className="text-pretty text-body-sm text-on-surface-variant">
-						{project.text}
+						{project[audience][locale]}
 					</p>
 				</div>
 			))}

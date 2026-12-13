@@ -12,10 +12,6 @@ Summary
 
 Builds APIs
 
-Skills
-
-Python
-
 Experience
 
 Software Engineer, Objective
@@ -36,13 +32,13 @@ describe("resumeTextIssues", () => {
 	});
 
 	it("reports a missing heading and a reversed section", () => {
-		const missingSkills = ORDERED.replace("Skills\n", "");
+		const missingExperience = ORDERED.replace("Experience\n", "");
 		expect(
-			resumeTextIssues(missingSkills, {
+			resumeTextIssues(missingExperience, {
 				name: "Heytor Victor",
 				email: "heytor@heytor.dev",
 			}).join("\n"),
-		).toMatch(/missing heading "Skills"/);
+		).toMatch(/missing heading "Experience"/);
 
 		const educationFirst = `Education\n\n${ORDERED.replace("Education\n\nUNICV\n", "")}`;
 		expect(
@@ -54,51 +50,46 @@ describe("resumeTextIssues", () => {
 	});
 });
 
+const pdfs = [
+	{
+		file: "public/resume.pdf",
+		headings: ["Summary", "Experience", "Education"],
+		present: "Present",
+		other: "Resumo",
+	},
+	{
+		file: "public/curriculo.pdf",
+		headings: ["Resumo", "Experiência", "Formação"],
+		present: "Atual",
+		other: "Summary",
+	},
+] as const;
+
 describe("committed resume pdf", () => {
-	it("extracts name, email, and headings in order", () => {
-		expect(existsSync("public/resume.pdf")).toBe(true);
-		try {
-			execFileSync("pdftotext", ["-v"], { stdio: "ignore" });
-		} catch (error) {
-			if (process.env.CI) throw error;
-			return;
-		}
+	it.each(pdfs)(
+		"extracts $file in reading order",
+		({ file, headings, present, other }) => {
+			expect(existsSync(file)).toBe(true);
+			try {
+				execFileSync("pdftotext", ["-v"], { stdio: "ignore" });
+			} catch (error) {
+				if (process.env.CI) throw error;
+				return;
+			}
 
-		for (const args of [[], ["-layout"]] as const) {
-			const text = execFileSync(
-				"pdftotext",
-				[...args, "public/resume.pdf", "-"],
-				{ encoding: "utf8" },
-			);
-			expect(
-				resumeTextIssues(text, {
-					name: profile.name,
-					email: profile.email,
-				}),
-			).toEqual([]);
-		}
-	});
-
-	it("extracts the Portuguese curriculum in reading order", () => {
-		expect(existsSync("public/curriculo.pdf")).toBe(true);
-		try {
-			execFileSync("pdftotext", ["-v"], { stdio: "ignore" });
-		} catch (error) {
-			if (process.env.CI) throw error;
-			return;
-		}
-
-		const text = execFileSync("pdftotext", ["public/curriculo.pdf", "-"], {
-			encoding: "utf8",
-		});
-		expect(
-			resumeTextIssues(
-				text,
-				{ name: profile.name, email: profile.email },
-				["Resumo", "Competências", "Experiência", "Formação"],
-			),
-		).toEqual([]);
-		expect(text).toContain("Atual");
-		expect(text).not.toContain("Summary");
-	});
+			for (const layout of [[], ["-layout"]] as const) {
+				const text = execFileSync("pdftotext", [...layout, file, "-"], {
+					encoding: "utf8",
+				});
+				expect(
+					resumeTextIssues(text, {
+						name: profile.name,
+						email: profile.email,
+					}, headings),
+				).toEqual([]);
+				expect(text).toContain(present);
+				expect(text).not.toContain(other);
+			}
+		},
+	);
 });

@@ -1,6 +1,5 @@
 import { Emblem } from "@/app/components/emblem";
 import { formatSpan } from "@/lib/content/dates";
-import { educationCopy } from "@/lib/content/editorial";
 import { educations } from "@/lib/content/educations";
 import type { Locale } from "@/lib/content/locale";
 import { messages } from "@/lib/content/messages";
@@ -15,15 +14,12 @@ const Educations = ({ locale = "pt" }: { locale?: Locale }) => {
 			</h2>
 			<div className="flex flex-col border-t border-outline-variant md:grid md:grid-cols-2 md:gap-x-8 md:pt-4">
 				{educations.map((education) => {
-					const line = educationCopy[education.id]?.[locale];
-					if (!line) {
-						throw new Error(`Missing education copy for ${education.id}.`);
-					}
-					const { school, degree } = line;
+					const school = education.school[locale];
+					const degree = education.degree[locale];
 
 					return (
 						<article
-							key={education.id}
+							key={education.logo}
 							className="flex items-start gap-4 border-b border-outline-variant py-4 last:border-b-0 md:border-0 md:py-0"
 						>
 							<Emblem src={education.logo} />

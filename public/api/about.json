@@ -1,4 +1,10 @@
 {
-	"id": "eacc83a4-10ad-4ce7-8a1b-7ce49d6d4d55",
-	"summary": "Postgraduate in Data Science and Big Data by UNICV, graduate in Information Systems by State of Tocantins University, working as Python Software Engineer with development, maintenance and architecture of APIs. Also, I had professional experience as Data Scientist/Engineer, with development scraping/crawlers pipelines consuming the most common databases and training image recognition models."
+	"everyone": {
+		"en": "I build reliable backend systems, APIs, and data pipelines—turning complex pricing rules, identity checks, and public records into clear software that both teams and non-technical stakeholders can trust.",
+		"pt": "Construo sistemas backend, APIs e pipelines de dados confiáveis—transformando regras de precificação, validação de identidade e registros públicos em software claro para times técnicos e de negócio."
+	},
+	"engineers": {
+		"en": "Software engineer focused on Python APIs, data pipelines, and internal tools. Earlier work covers data engineering, collection pipelines, and image-recognition models.",
+		"pt": "Engenheiro de software focado em APIs Python, pipelines de dados e ferramentas internas. O trabalho anterior inclui engenharia de dados, pipelines de coleta e modelos de reconhecimento de imagens."
+	}
 }

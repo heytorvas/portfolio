@@ -10,11 +10,15 @@ import {
 	profile,
 	sameAs,
 } from "@/lib/content/profile";
+import { skills } from "@/lib/content/skills";
 
 describe("profile", () => {
 	it("loads identity from profile.json", () => {
 		expect(profile.name).toBe("Heytor Victor");
-		expect(profile.headline).toBe("Software Engineer");
+		expect(profile.headline).toEqual({
+			en: "Software Engineer",
+			pt: "Engenheiro de Software",
+		});
 		expect(profile.email).toBe("heytor@heytor.dev");
 		expect(profile.url).toBe("https://heytor.dev");
 		expect(profile.location).toBeNull();
@@ -45,19 +49,14 @@ describe("profile", () => {
 		]);
 		expect(personJsonLd.sameAs).toEqual(sameAs);
 		expect(personJsonLd.name).toBe(profile.name);
-		expect(personJsonLd.jobTitle).toBe(profile.headline);
+		expect(personJsonLd.jobTitle).toBe(profile.headline.en);
 		expect(personJsonLd.url).toBe(profile.url);
 		expect(personJsonLd.email).toBe(profile.email);
 	});
 
-	it("lists curated skills that appear on a job and leaves process tools off", () => {
-		const tools = new Set(experiences.flatMap((job) => job.stack));
-		expect(profile.skills.length).toBeGreaterThan(0);
-		for (const skill of profile.skills) {
-			expect(tools.has(skill), skill).toBe(true);
-		}
-		for (const noise of ["Scrum", "XP", "Kanban", "GitLab"]) {
-			expect(profile.skills).not.toContain(noise);
-		}
+	it("derives skills from the job stacks in first-seen order", () => {
+		expect(skills).toEqual([
+			...new Set(experiences.flatMap((job) => job.stack)),
+		]);
 	});
 });

@@ -1,5 +1,11 @@
-import type { About, Education, Experience, Profile } from "@/lib/content/types";
-import { portugueseResume } from "./portuguese.ts";
+import { MONTH_LABELS, PRESENT_LABELS, parseYearMonth } from "../content/dates.ts";
+import type {
+	About,
+	Education,
+	Experience,
+	Localized,
+	Profile,
+} from "@/lib/content/types";
 
 export type ResumeLocale = "en" | "pt";
 
@@ -7,10 +13,9 @@ type ResumeLabels = {
 	months: readonly string[];
 	present: string;
 	summary: string;
-	skills: string;
 	experience: string;
 	education: string;
-	degreeIn: string;
+	stack: string;
 };
 
 export type ResumeInput = {
@@ -20,54 +25,26 @@ export type ResumeInput = {
 	educations: Education[];
 };
 
-const MONTHS = [
-	"Jan",
-	"Feb",
-	"Mar",
-	"Apr",
-	"May",
-	"Jun",
-	"Jul",
-	"Aug",
-	"Sep",
-	"Oct",
-	"Nov",
-	"Dec",
-] as const;
-
 const LABELS: Record<ResumeLocale, ResumeLabels> = {
 	en: {
-		months: MONTHS,
-		present: "Present",
+		months: MONTH_LABELS.en,
+		present: PRESENT_LABELS.en,
 		summary: "Summary",
-		skills: "Skills",
 		experience: "Experience",
 		education: "Education",
-		degreeIn: "in",
+		stack: "Stack",
 	},
 	pt: {
-		months: [
-			"Jan",
-			"Fev",
-			"Mar",
-			"Abr",
-			"Mai",
-			"Jun",
-			"Jul",
-			"Ago",
-			"Set",
-			"Out",
-			"Nov",
-			"Dez",
-		],
-		present: "Atual",
+		months: MONTH_LABELS.pt,
+		present: PRESENT_LABELS.pt,
 		summary: "Resumo",
-		skills: "Competências",
 		experience: "Experiência",
 		education: "Formação",
-		degreeIn: "em",
+		stack: "Tecnologias",
 	},
 };
+
+const PROCESS_TOOLS = new Set(["Scrum", "XP", "Kanban", "GitLab"]);
 
 const TEX_ESCAPES: Record<string, string> = {
 	"\\": "\\textbackslash{}",
@@ -98,12 +75,11 @@ function formatMonth(
 	field: string,
 	months: readonly string[],
 ): string {
-	const match = /^(\d{4})-(\d{2})$/.exec(value);
-	const month = match ? Number(match[2]) : 0;
-	if (!match || month < 1 || month > 12) {
+	const parsed = parseYearMonth(value);
+	if (!parsed) {
 		throw new Error(`Invalid ${field} "${value}". Expected YYYY-MM.`);
 	}
-	return `${months[month - 1]} ${match[1]}`;
+	return `${months[parsed.month - 1]} ${parsed.year}`;
 }
 
 function formatRange(
@@ -133,7 +109,7 @@ function itemize(lines: string[]): string {
 	if (items.length === 0) return "";
 	const body = items.map((line) => `\\item ${escapeTex(line)}`).join("\n");
 	return [
-		"\\begin{itemize}\\setlength{\\itemsep}{1pt}\\setlength{\\parsep}{0pt}\\setlength{\\topsep}{2pt}",
+		"\\begin{itemize}\\setlength{\\itemsep}{1pt}\\setlength{\\parsep}{0pt}\\setlength{\\topsep}{1pt}\\setlength{\\partopsep}{0pt}",
 		body,
 		"\\end{itemize}",
 	].join("\n");
@@ -141,16 +117,12 @@ function itemize(lines: string[]): string {
 
 function assertInput(input: ResumeInput): void {
 	requiredText(input.profile.name, "profile.name");
-	requiredText(input.profile.headline, "profile.headline");
+	requiredText(input.profile.headline.en, "profile.headline.en");
+	requiredText(input.profile.headline.pt, "profile.headline.pt");
 	requiredText(input.profile.email, "profile.email");
 	requiredText(input.profile.url, "profile.url");
-	requiredText(input.about.summary, "about.summary");
-	if (input.profile.skills.length === 0) {
-		throw new Error("Resume skills must list at least one item.");
-	}
-	for (const skill of input.profile.skills) {
-		requiredText(skill, "profile.skills");
-	}
+	requiredText(input.about.engineers.en, "about.engineers.en");
+	requiredText(input.about.engineers.pt, "about.engineers.pt");
 	if (input.experiences.length === 0) {
 		throw new Error("Resume experiences must list at least one role.");
 	}
@@ -169,7 +141,23 @@ function contactLine(profile: Profile): string {
 	for (const link of profile.links) {
 		parts.push(href(link.url));
 	}
-	return parts.join(" | ");
+	return parts.join(" \u00b7 ");
+}
+
+function jobTools(stack: string[]): string[] {
+	return stack.filter((tool) => !PROCESS_TOOLS.has(tool));
+}
+
+function text(value: Localized, locale: ResumeLocale): string {
+	return value[locale];
+}
+
+function sentences(value: string): string[] {
+	const parts = value
+		.split(/(?<=\.)\s+/)
+		.map((part) => part.trim())
+		.filter((part) => part !== "");
+	return parts.length > 0 ? parts : [value];
 }
 
 export function renderResume(
@@ -177,14 +165,15 @@ export function renderResume(
 	locale: ResumeLocale = "en",
 ): string {
 	const labels = LABELS[locale];
-	const source = locale === "pt" ? portugueseResume(input) : input;
-	assertInput(source);
-	const { profile, about, experiences, educations } = source;
+	assertInput(input);
+	const { profile, about, experiences, educations } = input;
 	const blocks: string[] = [
 		"\\documentclass[10pt]{article}",
-		"\\usepackage[margin=0.62in,top=0.5in,bottom=0.48in]{geometry}",
+		"\\usepackage[margin=0.7in,top=0.58in,bottom=0.55in]{geometry}",
 		"\\usepackage{fontspec}",
+		"\\usepackage{xcolor}",
 		"\\usepackage{hyperref}",
+		"\\definecolor{accent}{HTML}{A81824}",
 		"\\defaultfontfeatures{Ligatures=NoCommon}",
 		"\\setmainfont{lmroman10-regular.otf}[",
 		"  BoldFont=lmroman10-bold.otf,",
@@ -195,59 +184,69 @@ export function renderResume(
 		"\\hyphenpenalty=10000",
 		"\\exhyphenpenalty=10000",
 		"\\setlength{\\parindent}{0pt}",
-		"\\setlength{\\parskip}{1pt}",
+		"\\setlength{\\parskip}{0pt}",
 		"\\hypersetup{",
-		`  pdftitle={${escapeTex(profile.name)} \u2014 ${escapeTex(profile.headline)}},`,
+		`  pdftitle={${escapeTex(profile.name)} \u2014 ${escapeTex(text(profile.headline, locale))}},`,
 		`  pdfauthor={${escapeTex(profile.name)}},`,
 		"  colorlinks=true,",
 		"  urlcolor=black,",
 		"  linkcolor=black",
 		"}",
 		"\\newcommand{\\resumeheading}[1]{%",
-		"  \\par\\vspace{8pt}{\\large\\bfseries #1}\\par\\vspace{1pt}%",
+		"  \\par\\vspace{8pt}%",
+		"  {\\large\\bfseries\\color{accent}#1}\\par\\nopagebreak",
+		"  {\\color{accent}\\hrule height 0.4pt}\\par\\vspace{2pt}\\nopagebreak",
+		"}",
+		"\\newcommand{\\resumeentry}[2]{%",
+		"  \\par\\vspace{5pt}{\\bfseries #1}\\hspace{0.75em}\\dotfill\\hspace{0.75em}{\\bfseries #2}\\par\\nopagebreak",
 		"}",
 		"\\begin{document}",
 		`{\\LARGE\\bfseries ${escapeTex(profile.name)}}\\par`,
-		`{\\large ${escapeTex(profile.headline)}}\\par`,
+		`{\\large ${escapeTex(text(profile.headline, locale))}}\\par\\vspace{2pt}`,
 		`${contactLine(profile)}\\par`,
 		`\\resumeheading{${labels.summary}}`,
-		`${escapeTex(about.summary)}\\par`,
-		`\\resumeheading{${labels.skills}}`,
-		`${profile.skills.map((skill) => escapeTex(skill)).join(", ")}\\par`,
+		`${escapeTex(text(about.engineers, locale))}\\par`,
 		`\\resumeheading{${labels.experience}}`,
 	];
 
 	for (const experience of experiences) {
 		requiredText(experience.company, "experience.company");
+		requiredText(text(experience.role, locale), "experience.role");
+		if (experience.projects.length === 0) {
+			throw new Error(`Experience ${experience.company} must include a project.`);
+		}
 		const range = formatRange(
 			experience.date_from,
 			experience.date_to,
 			"experience date",
 			labels,
 		);
-		for (const detail of experience.details) {
-			requiredText(detail.role, "experience.role");
-			blocks.push(
-				`{\\bfseries ${escapeTex(detail.role)}, ${escapeTex(experience.company)} | ${range}}\\par`,
-			);
-			if (detail.project.trim() !== "") {
-				blocks.push(`${escapeTex(detail.project)}\\par`);
+		blocks.push(
+			`\\resumeentry{${escapeTex(text(experience.role, locale))}}{${range}}`,
+			`${escapeTex(experience.company)}\\par`,
+		);
+		for (const project of experience.projects) {
+			const name = project.name.trim();
+			if (name !== "") {
+				blocks.push(
+					`\\par\\vspace{3pt}\\nopagebreak{\\bfseries ${escapeTex(name)}}\\par\\nopagebreak`,
+				);
 			}
-			const bullets = itemize(detail.description);
+			const bullets = itemize(sentences(text(project.engineers, locale)));
 			if (bullets !== "") blocks.push(bullets);
 		}
-		if (experience.stack.length > 0) {
+		const stack = jobTools(experience.stack);
+		if (stack.length > 0) {
 			blocks.push(
-				`${experience.stack.map((tool) => escapeTex(tool)).join(", ")}\\par`,
+				`${labels.stack}: ${stack.map((tool) => escapeTex(tool)).join(", ")}\\par`,
 			);
 		}
 	}
 
 	blocks.push(`\\resumeheading{${labels.education}}`);
 	for (const education of educations) {
-		requiredText(education.degree, "education.degree");
-		requiredText(education.course, "education.course");
-		requiredText(education.school, "education.school");
+		requiredText(text(education.degree, locale), "education.degree");
+		requiredText(text(education.school, locale), "education.school");
 		const range = formatRange(
 			education.date_from,
 			education.date_to,
@@ -255,7 +254,8 @@ export function renderResume(
 			labels,
 		);
 		blocks.push(
-			`{\\bfseries ${escapeTex(education.degree)} ${labels.degreeIn} ${escapeTex(education.course)}, ${escapeTex(education.school)} | ${range}}\\par`,
+			`\\resumeentry{${escapeTex(text(education.degree, locale))}}{${range}}`,
+			`${escapeTex(text(education.school, locale))}\\par`,
 		);
 	}
 

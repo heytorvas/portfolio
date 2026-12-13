@@ -1,4 +1,4 @@
-const HEADINGS = ["Summary", "Skills", "Experience", "Education"] as const;
+const HEADINGS = ["Summary", "Experience", "Education"] as const;
 
 export function resumeTextIssues(
 	text: string,

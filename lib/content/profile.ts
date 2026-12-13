@@ -1,5 +1,6 @@
 import profileJson from "@/public/api/profile.json";
 import type { Profile } from "@/lib/content/types";
+import { assertProfile } from "@/lib/content/validate";
 
 export type ContactMethod = {
 	method: string;
@@ -7,7 +8,7 @@ export type ContactMethod = {
 	label: string;
 };
 
-export const profile = profileJson as Profile;
+export const profile = assertProfile(profileJson as Profile);
 
 export const RESUME_PATH = "/resume.pdf";
 export const RESUME_FILENAME = "Heytor-Victor-Resume.pdf";
@@ -38,6 +39,6 @@ export const personJsonLd = {
 	image: "https://heytor.dev/avatar.jpg",
 	url: profile.url,
 	email: profile.email,
-	jobTitle: profile.headline,
+	jobTitle: profile.headline.en,
 	sameAs,
 } as const;

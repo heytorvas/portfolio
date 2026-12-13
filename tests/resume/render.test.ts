@@ -1,16 +1,24 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { renderResume, type ResumeInput } from "@/lib/resume/render";
+import { about } from "@/lib/content/about";
+import { educations } from "@/lib/content/educations";
+import { experiences } from "@/lib/content/experiences";
+import { profile } from "@/lib/content/profile";
+import { renderResume, type ResumeInput, type ResumeLocale } from "@/lib/resume/render";
+
+const published: ResumeInput = { profile, about, experiences, educations };
 
 function resume(overrides: Partial<ResumeInput> = {}): ResumeInput {
 	return {
 		profile: {
 			name: "Heytor Victor",
-			headline: "Software Engineer",
+			headline: {
+				en: "Software Engineer",
+				pt: "Engenheiro de Software",
+			},
 			email: "heytor@heytor.dev",
 			url: "https://heytor.dev",
 			location: null,
-			skills: ["Python", "FastAPI"],
 			links: [
 				{
 					method: "GitHub",
@@ -26,35 +34,62 @@ function resume(overrides: Partial<ResumeInput> = {}): ResumeInput {
 			...overrides.profile,
 		},
 		about: {
-			id: "about",
-			summary: "Builds APIs & data tools with 100% care.",
+			everyone: {
+				en: "I build reliable backend systems.",
+				pt: "Construo sistemas backend confiáveis.",
+			},
+			engineers: {
+				en: "Builds APIs & data tools with 100% care.",
+				pt: "Constrói APIs e ferramentas de dados.",
+			},
 			...overrides.about,
 		},
 		experiences: overrides.experiences ?? [
 			{
-				id: "job",
 				date_from: "2024-04",
 				date_to: null,
 				company: "Objective",
-				stack: ["Python", "FastAPI"],
+				stack: ["Python", "FastAPI", "Scrum"],
 				logo: "/logos/objective.png",
-				details: [
+				role: {
+					en: "Software Engineer",
+					pt: "Engenheiro de Software",
+				},
+				projects: [
 					{
-						role: "Software Engineer",
-						project: "Pricing_Tool",
-						description: ["Shipped costs & profits", "Kept $100 #safe"],
+						name: "Pricing_Tool",
+						everyone: {
+							en: "Cost platform.",
+							pt: "Plataforma de custos.",
+						},
+						engineers: {
+							en: "Shipped costs & profits.",
+							pt: "Entregou custos e lucros.",
+						},
+					},
+					{
+						name: "P&S",
+						everyone: {
+							en: "Compliance screening.",
+							pt: "Triagem de conformidade.",
+						},
+						engineers: {
+							en: "Kept $100 #safe.",
+							pt: "Manteve a validação.",
+						},
 					},
 				],
 			},
 		],
 		educations: overrides.educations ?? [
 			{
-				id: "school",
 				date_from: "2023-07",
 				date_to: "2023-10",
-				degree: "Postgraduate Degree",
-				school: "UNICV",
-				course: "Data Science",
+				degree: {
+					en: "Postgraduate Degree in Data Science",
+					pt: "Pós-graduação em Ciência de Dados",
+				},
+				school: { en: "UNICV", pt: "UNICV" },
 				logo: "/logos/unicv.png",
 			},
 		],
@@ -67,30 +102,35 @@ describe("renderResume", () => {
 
 		expect(tex).toContain("\\documentclass[10pt]{article}");
 		expect(tex).toContain("Ligatures=NoCommon");
+		expect(tex).toContain("\\dotfill");
+		expect(tex).toContain("\\definecolor{accent}{HTML}{A81824}");
 		expect(tex).not.toContain("\\hfill");
 		expect(tex).not.toContain("tabular");
+		expect(tex).not.toContain("minipage");
 		expect(tex).not.toContain("\\includegraphics");
 		expect(tex).not.toContain("/logos/");
+		expect(tex).not.toContain("\\resumeheading{Skills}");
+		expect(tex).not.toContain("Scrum");
 
 		const summary = tex.indexOf("\\resumeheading{Summary}");
-		const skills = tex.indexOf("\\resumeheading{Skills}");
 		const experience = tex.indexOf("\\resumeheading{Experience}");
 		const education = tex.indexOf("\\resumeheading{Education}");
 		expect(summary).toBeGreaterThan(-1);
-		expect(summary).toBeLessThan(skills);
-		expect(skills).toBeLessThan(experience);
+		expect(summary).toBeLessThan(experience);
 		expect(experience).toBeLessThan(education);
 
+		const role = tex.indexOf("\\resumeentry{Software Engineer}{Apr 2024 – Present}");
+		expect(role).toBeGreaterThan(-1);
+		expect(tex.indexOf("Objective")).toBeGreaterThan(role);
+		expect(tex.indexOf("Pricing\\_Tool")).toBeGreaterThan(role);
+		expect(tex.indexOf("P\\&S")).toBeGreaterThan(tex.indexOf("Pricing\\_Tool"));
+		expect(tex).toContain("Stack: Python, FastAPI");
 		expect(tex).toContain(
-			"Software Engineer, Objective | Apr 2024 – Present",
+			"\\resumeentry{Postgraduate Degree in Data Science}{Jul 2023 – Oct 2023}",
 		);
-		expect(tex).toContain(
-			"Postgraduate Degree in Data Science, UNICV | Jul 2023 – Oct 2023",
-		);
-		expect(tex).toContain("Python, FastAPI");
-		expect(tex).toContain("\\item Shipped costs \\& profits");
-		expect(tex).toContain("\\item Kept \\$100 \\#safe");
-		expect(tex).toContain("Pricing\\_Tool");
+		expect(tex).toContain("UNICV");
+		expect(tex).toContain("\\item Shipped costs \\& profits.");
+		expect(tex).toContain("\\item Kept \\$100 \\#safe.");
 		expect(tex).toContain("Builds APIs \\& data tools with 100\\% care.");
 		expect(tex).toContain(
 			"\\href{https://github.com/heytorvas}{github.com/heytorvas}",
@@ -100,6 +140,7 @@ describe("renderResume", () => {
 		);
 		expect(tex).toContain("heytor@heytor.dev");
 		expect(tex).toContain("\\href{https://heytor.dev}{heytor.dev}");
+		expect(tex).toContain(" \u00b7 ");
 		expect(tex).toContain("pdftitle={Heytor Victor — Software Engineer}");
 		expect(tex).toContain("pdfauthor={Heytor Victor}");
 	});
@@ -114,7 +155,7 @@ describe("renderResume", () => {
 				},
 			}),
 		);
-		expect(withLocation).toContain("Palmas, TO | heytor@heytor.dev");
+		expect(withLocation).toContain("Palmas, TO \u00b7 heytor@heytor.dev");
 	});
 
 	it("escapes TeX commands so description text cannot read files", () => {
@@ -123,11 +164,17 @@ describe("renderResume", () => {
 				experiences: [
 					{
 						...resume().experiences[0],
-						details: [
+						projects: [
 							{
-								role: "Software Engineer",
-								project: "Tool",
-								description: ["See \\input{secret} and \\write18{echo pwned}"],
+								name: "Tool",
+								everyone: {
+									en: "A tool.",
+									pt: "Uma ferramenta.",
+								},
+								engineers: {
+									en: "See \\input{secret} and \\write18{echo pwned}",
+									pt: "Veja o arquivo.",
+								},
 							},
 						],
 					},
@@ -141,62 +188,44 @@ describe("renderResume", () => {
 		expect(tex).toContain("\\textbackslash{}write18\\{echo pwned\\}");
 	});
 
-	it("matches the committed English source", () => {
-		const input = {
-			profile: JSON.parse(readFileSync("public/api/profile.json", "utf8")),
-			about: JSON.parse(readFileSync("public/api/about.json", "utf8")),
-			experiences: JSON.parse(
-				readFileSync("public/api/experiences.json", "utf8"),
-			),
-			educations: JSON.parse(
-				readFileSync("public/api/educations.json", "utf8"),
-			),
-		} satisfies ResumeInput;
+	it.each<[ResumeLocale, string, string[]]>([
+		["en", "resume/resume.tex", ["Summary", "Experience", "Education"]],
+		["pt", "resume/curriculo.tex", ["Resumo", "Experiência", "Formação"]],
+	])("matches the committed %s source", (locale, file, headings) => {
+		const tex = renderResume(published, locale);
+		expect(tex).toBe(readFileSync(file, "utf8"));
 
-		expect(renderResume(input)).toBe(
-			readFileSync("resume/resume.tex", "utf8"),
-		);
+		let previous = -1;
+		for (const heading of headings) {
+			const index = tex.indexOf(`\\resumeheading{${heading}}`);
+			expect(index, heading).toBeGreaterThan(previous);
+			previous = index;
+		}
+		expect(tex).not.toContain("Scrum");
+		expect(tex).not.toContain("GitLab");
+		expect(tex).not.toContain("\\resumeheading{Skills}");
+		expect(tex).not.toContain("\\resumeheading{Competências}");
 	});
 
-	it("translates the same facts into the Portuguese curriculum", () => {
-		const input = {
-			profile: JSON.parse(readFileSync("public/api/profile.json", "utf8")),
-			about: JSON.parse(readFileSync("public/api/about.json", "utf8")),
-			experiences: JSON.parse(
-				readFileSync("public/api/experiences.json", "utf8"),
+	it("rejects a resume that is missing a translation", () => {
+		const job = resume().experiences[0];
+		if (!job) throw new Error("fixture");
+		expect(() =>
+			renderResume(
+				resume({
+					experiences: [
+						{
+							...job,
+							role: { en: "Software Engineer", pt: " " },
+						},
+					],
+				}),
+				"pt",
 			),
-			educations: JSON.parse(
-				readFileSync("public/api/educations.json", "utf8"),
-			),
-		} satisfies ResumeInput;
-		const tex = renderResume(input, "pt");
-
-		expect(tex.indexOf("\\resumeheading{Resumo}")).toBeGreaterThan(-1);
-		expect(tex.indexOf("\\resumeheading{Resumo}")).toBeLessThan(
-			tex.indexOf("\\resumeheading{Competências}"),
-		);
-		expect(tex.indexOf("\\resumeheading{Competências}")).toBeLessThan(
-			tex.indexOf("\\resumeheading{Experiência}"),
-		);
-		expect(tex.indexOf("\\resumeheading{Experiência}")).toBeLessThan(
-			tex.indexOf("\\resumeheading{Formação}"),
-		);
-		expect(tex).toContain(
-			"Engenheiro de Software, Objective | Abr 2024 – Atual",
-		);
-		expect(tex).toContain(
-			"Pós-graduação em Ciência de Dados e Big Data, UNICV | Jul 2023 – Out 2023",
-		);
-		expect(tex).toContain("pdftitle={Heytor Victor — Engenheiro de Software}");
-		expect(tex).not.toContain("\\resumeheading{Summary}");
-		expect(tex).not.toContain("Present");
+		).toThrow(/experience\.role/);
 	});
 
-	it("rejects a Portuguese resume that is missing a translation", () => {
-		expect(() => renderResume(resume(), "pt")).toThrow(/job/);
-	});
-
-	it("rejects an impossible month and an empty skills list", () => {
+	it("rejects an impossible month and a job with no projects", () => {
 		expect(() =>
 			renderResume(
 				resume({
@@ -205,12 +234,18 @@ describe("renderResume", () => {
 			),
 		).toThrow(/2024-13/);
 
+		const job = resume().experiences[0];
 		expect(() =>
 			renderResume(
 				resume({
-					profile: { ...resume().profile, skills: [] },
+					experiences: [
+						{
+							...job,
+							projects: [],
+						},
+					],
 				}),
 			),
-		).toThrow(/skills/i);
+		).toThrow(/project/);
 	});
 });
