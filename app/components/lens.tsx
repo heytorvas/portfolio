@@ -98,7 +98,15 @@ export function LensRoot({
 					</LensTab>
 				</div>
 			</div>
-			<div id={regionId} className="flex flex-col gap-6">
+			<div
+				id={regionId}
+				role="tabpanel"
+				tabIndex={0}
+				aria-labelledby={
+					lens === "everyone" ? "lens-tab-everyone" : "lens-tab-engineers"
+				}
+				className="flex flex-col gap-6"
+			>
 				{children}
 			</div>
 		</LensContext.Provider>

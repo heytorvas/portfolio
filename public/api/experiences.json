@@ -8,40 +8,84 @@
 			"en": "Software Engineer",
 			"pt": "Engenheiro de Software"
 		},
-		"stack": ["Python", "Flask", "FastAPI", "PostgreSQL", "MySQL", "DynamoDB", "AWS", "Docker"],
-		"projects": [
+		"clients": [
 			{
-				"name": "Pricing Tool",
-				"everyone": {
-					"en": "Internal platform that calculates product costs and profit margins accurately across teams.",
-					"pt": "Plataforma interna que calcula custos e margens de lucro com precisão entre equipes."
-				},
-				"engineers": {
-					"en": "Development of an internal tool for product costs and profits.",
-					"pt": "Desenvolvimento de uma ferramenta interna de custos e lucros."
-				}
+				"name": "V.tal",
+				"date_from": "2026-07",
+				"date_to": null,
+				"stack": [
+					"Python",
+					"TypeScript",
+					"FastAPI",
+					"React",
+					"AlloyDB",
+					"BigQuery",
+					"GCP",
+					"Grafana"
+				],
+				"projects": [
+					{
+						"name": "Técnico Express",
+						"everyone": {
+							"en": "A platform where field providers meet telecom companies and technicians pick jobs such as internet installation.",
+							"pt": "Plataforma em que prestadores e empresas de telecomunicações se encontram, e técnicos escolhem trabalhos como instalação de internet."
+						},
+						"engineers": {
+							"en": "Python and FastAPI APIs for the provider-to-carrier workflow, with a TypeScript and React interface. Persistence in AlloyDB on GCP; operational queries in BigQuery and dashboards in Grafana.",
+							"pt": "APIs em Python e FastAPI para o fluxo entre prestadores e operadoras, com interface TypeScript e React. Persistência em AlloyDB no GCP; consultas operacionais no BigQuery e painéis no Grafana."
+						}
+					}
+				]
 			},
 			{
-				"name": "P&S",
-				"everyone": {
-					"en": "Automated compliance screening to validate sanctioned and politically exposed individuals.",
-					"pt": "Triagem automatizada de conformidade para validar pessoas sancionadas e politicamente expostas."
-				},
-				"engineers": {
-					"en": "Development of an internal tool to validate sanctioned and politically exposed people.",
-					"pt": "Desenvolvimento de uma ferramenta interna para validar pessoas sancionadas e politicamente expostas."
-				}
-			},
-			{
-				"name": "Anonymous",
-				"everyone": {
-					"en": "Data anonymization service protecting sensitive customer records under information security policies.",
-					"pt": "Serviço de anonimização protegendo dados sensíveis conforme políticas de segurança da informação."
-				},
-				"engineers": {
-					"en": "Development of an internal tool for data anonymization in accordance with information security standards and policies.",
-					"pt": "Desenvolvimento de uma ferramenta interna de anonimização de dados conforme normas e políticas de segurança da informação."
-				}
+				"name": "EBANX",
+				"date_from": "2024-04",
+				"date_to": "2026-06",
+				"stack": [
+					"Python",
+					"Flask",
+					"FastAPI",
+					"PostgreSQL",
+					"MySQL",
+					"DynamoDB",
+					"AWS",
+					"Docker"
+				],
+				"projects": [
+					{
+						"name": "Pricing Tool",
+						"everyone": {
+							"en": "An internal tool for tracking product costs and profit and supporting pricing decisions.",
+							"pt": "Ferramenta interna para acompanhar custos e lucros de produtos e apoiar a definição de preços."
+						},
+						"engineers": {
+							"en": "Pricing service in Flask and FastAPI that calculates costs and margins and stores the results in PostgreSQL, MySQL, and DynamoDB, deployed with Docker on AWS.",
+							"pt": "Serviço de precificação em Flask e FastAPI que calcula custos e margens e persiste os resultados em PostgreSQL, MySQL e DynamoDB, com deploy em Docker na AWS."
+						}
+					},
+					{
+						"name": "P&S",
+						"everyone": {
+							"en": "A check that flags people on sanctions or politically exposed lists before a process continues.",
+							"pt": "Checagem que identifica pessoas em listas de sanções ou de exposição política antes de o processo seguir."
+						},
+						"engineers": {
+							"en": "FastAPI screening API that queries sanctions and politically exposed person sources and stores the validation result in the client SQL and DynamoDB stack on AWS.",
+							"pt": "API FastAPI de screening que consulta fontes de sanções e pessoas politicamente expostas e grava o resultado da validação na stack SQL e DynamoDB do cliente na AWS."
+						}
+					},
+					{
+						"name": "Anonymous",
+						"everyone": {
+							"en": "A service that removes identifying details from sensitive records so internal teams can use the data with less exposure.",
+							"pt": "Serviço que retira dados que identificam pessoas em registros sensíveis, para uso interno com menos exposição."
+						},
+						"engineers": {
+							"en": "Python anonymization service that transforms sensitive records under information-security policies, on PostgreSQL, MySQL, and DynamoDB, running in Docker on AWS.",
+							"pt": "Serviço Python de anonimização que transforma registros sensíveis conforme políticas de segurança da informação, sobre PostgreSQL, MySQL e DynamoDB, com execução em Docker na AWS."
+						}
+					}
+				]
 			}
 		]
 	},
@@ -54,28 +98,63 @@
 			"en": "Software Engineer",
 			"pt": "Engenheiro de Software"
 		},
-		"stack": ["Python", "FastAPI", "Kubernetes", "Airflow", "Spark", "BigQuery", "Databricks", "AWS / GCS"],
+		"stack": [
+			"Python",
+			"FastAPI",
+			"MongoDB",
+			"PostgreSQL",
+			"Docker",
+			"Kubernetes",
+			"Airflow",
+			"Spark",
+			"BigQuery",
+			"Databricks",
+			"AWS",
+			"GCS"
+		],
 		"projects": [
 			{
-				"name": "Facelink & FaceMatch",
+				"name": "Facelink",
 				"everyone": {
-					"en": "Facial biometric validation matching a user’s selfie against their taxpayer ID (CPF) to prevent identity fraud.",
-					"pt": "Validação biométrica facial comparando a selfie do usuário com seu CPF para prevenir fraudes."
+					"en": "Identity validation that compares a selfie with a taxpayer ID.",
+					"pt": "Validação de identidade comparando uma selfie com o CPF."
 				},
 				"engineers": {
-					"en": "Development of a facial biometric validation tool using a selfie and the taxpayer identification number (CPF).",
-					"pt": "Desenvolvimento de uma ferramenta de validação biométrica facial por selfie e CPF."
+					"en": "FastAPI API matching a selfie to a CPF, stored in MongoDB and PostgreSQL, running on Docker and Kubernetes.",
+					"pt": "API FastAPI que confronta selfie e CPF, com persistência em MongoDB e PostgreSQL e execução em Docker e Kubernetes."
 				}
 			},
 			{
-				"name": "Liveness & Onlylabels",
+				"name": "FaceMatch",
 				"everyone": {
-					"en": "Facial recognition authentication and an internal image-labeling platform used to train vision models.",
-					"pt": "Autenticação por reconhecimento facial e plataforma interna de rotulagem de imagens para treinar modelos."
+					"en": "Identity validation that compares a selfie with a photo from an identity document.",
+					"pt": "Validação de identidade comparando uma selfie com a foto de um documento."
 				},
 				"engineers": {
-					"en": "Development of an authentication tool based on facial recognition. Development of an internal image-labeling tool.",
-					"pt": "Desenvolvimento de uma ferramenta de autenticação por reconhecimento facial. Desenvolvimento de uma ferramenta interna de rotulagem de imagens."
+					"en": "FastAPI API matching a selfie to a document photo, on the same MongoDB, PostgreSQL, Docker, and Kubernetes stack.",
+					"pt": "API FastAPI que confronta selfie e foto de documento, na mesma stack de MongoDB, PostgreSQL, Docker e Kubernetes."
+				}
+			},
+			{
+				"name": "Liveness",
+				"everyone": {
+					"en": "Proof of life during onboarding, with prompts such as looking aside, blinking, or smiling.",
+					"pt": "Prova de vida no onboarding, com pedidos como olhar para os lados, piscar ou sorrir."
+				},
+				"engineers": {
+					"en": "Onboarding liveness service with look-aside, blink, and smile challenges; batch data on Airflow, Spark, BigQuery, Databricks, AWS, and GCS.",
+					"pt": "Serviço de prova de vida no onboarding, com desafios de olhar para os lados, piscar e sorrir; dados em lote no Airflow, Spark, BigQuery, Databricks, AWS e GCS."
+				}
+			},
+			{
+				"name": "Onlylabels",
+				"everyone": {
+					"en": "An internal flow for labeling images.",
+					"pt": "Fluxo interno para rotulação de imagens."
+				},
+				"engineers": {
+					"en": "Internal image-labeling product on the same Airflow, Spark, BigQuery, Databricks, AWS, and GCS pipeline.",
+					"pt": "Produto interno de rotulação de imagens no mesmo pipeline de Airflow, Spark, BigQuery, Databricks, AWS e GCS."
 				}
 			}
 		]
@@ -89,17 +168,28 @@
 			"en": "Data Scientist",
 			"pt": "Cientista de Dados"
 		},
-		"stack": ["Python", "Flask", "Django", "RabbitMQ", "Redis", "PostGIS", "Angular"],
+		"stack": [
+			"Python",
+			"Flask",
+			"Django",
+			"Selenium",
+			"BeautifulSoup",
+			"RabbitMQ",
+			"Redis",
+			"PostgreSQL",
+			"PostGIS",
+			"Angular"
+		],
 		"projects": [
 			{
 				"name": "MPF, VALE & MVPOWER",
 				"everyone": {
-					"en": "Automated data collection and delivered interactive geographic portals so teams could explore maps, layers, and public documents in real time.",
-					"pt": "Automatizei a coleta de dados e entreguei portais geográficos interativos para explorar mapas, camadas e documentos em tempo real."
+					"en": "Automatic collection of public data and map portals with layers and documents.",
+					"pt": "Coleta automática de dados públicos e portais de mapa com camadas e documentos."
 				},
 				"engineers": {
-					"en": "Development of ETLs for data extraction and visualization APIs using a message broker. Development of a GeoNode portal for maps, layers, and documents.",
-					"pt": "Desenvolvimento de ETLs para extração de dados e APIs de visualização com message broker. Desenvolvimento de um portal com GeoNode para visualização de mapas, camadas e documentos."
+					"en": "Python ETLs with Selenium and BeautifulSoup; Flask and Django APIs that publish the data through RabbitMQ and Redis. GeoNode portals with layers and documents in GeoServer and geometries in PostGIS.",
+					"pt": "ETLs em Python com Selenium e BeautifulSoup; APIs Flask e Django que publicam os dados via RabbitMQ e Redis. Portais GeoNode com camadas e documentos no GeoServer e geometrias em PostGIS."
 				}
 			}
 		]
@@ -113,17 +203,24 @@
 			"en": "Data Engineer",
 			"pt": "Engenheiro de Dados"
 		},
-		"stack": ["Python", "Django", "Selenium", "BeautifulSoup", "PostgreSQL", "Angular"],
+		"stack": [
+			"Python",
+			"Django",
+			"Selenium",
+			"BeautifulSoup",
+			"PostgreSQL",
+			"Angular"
+		],
 		"projects": [
 			{
 				"name": "TCE/TO",
 				"everyone": {
-					"en": "Collected municipal spending records from city transparency portals and turned them into clear public statistics dashboards.",
-					"pt": "Coletei dados de despesas municipais em portais da transparência e transformei em painéis públicos de estatísticas."
+					"en": "Dashboards that show statistics from municipal public spending.",
+					"pt": "Painéis que mostram estatísticas de gastos públicos municipais."
 				},
 				"engineers": {
-					"en": "ETL scraping of expenses from the transparency portals of Tocantins municipalities. Development of a statistics dashboard about organizations, using APIs.",
-					"pt": "Coleta, por ETLs, das despesas nos portais de transparência das prefeituras dos municípios do Tocantins. Desenvolvimento de um painel de estatísticas sobre organizações, usando APIs."
+					"en": "Python ETLs with Selenium and BeautifulSoup that extract spending from municipal transparency portals into PostgreSQL. Angular dashboard fed by organization APIs.",
+					"pt": "ETLs em Python com Selenium e BeautifulSoup que extraem despesas de portais de transparência municipais para PostgreSQL. Dashboard Angular alimentado por APIs das organizações."
 				}
 			}
 		]

@@ -1,11 +1,18 @@
 import { MONTH_LABELS, PRESENT_LABELS, parseYearMonth } from "../content/dates.ts";
+import {
+	experienceClients,
+	experienceProjects,
+	experienceStack,
+	isProcessTool,
+} from "../content/experience-groups.ts";
 import type {
 	About,
 	Education,
 	Experience,
+	ExperienceProject,
 	Localized,
 	Profile,
-} from "@/lib/content/types";
+} from "../content/types.ts";
 
 export type ResumeLocale = "en" | "pt";
 
@@ -43,8 +50,6 @@ const LABELS: Record<ResumeLocale, ResumeLabels> = {
 		stack: "Tecnologias",
 	},
 };
-
-const PROCESS_TOOLS = new Set(["Scrum", "XP", "Kanban", "GitLab"]);
 
 const TEX_ESCAPES: Record<string, string> = {
 	"\\": "\\textbackslash{}",
@@ -109,7 +114,7 @@ function itemize(lines: string[]): string {
 	if (items.length === 0) return "";
 	const body = items.map((line) => `\\item ${escapeTex(line)}`).join("\n");
 	return [
-		"\\begin{itemize}\\setlength{\\itemsep}{1pt}\\setlength{\\parsep}{0pt}\\setlength{\\topsep}{1pt}\\setlength{\\partopsep}{0pt}",
+		"\\begin{itemize}\\setlength{\\itemsep}{0pt}\\setlength{\\parsep}{0pt}\\setlength{\\topsep}{0pt}\\setlength{\\partopsep}{0pt}\\setlength{\\leftmargin}{1.15em}",
 		body,
 		"\\end{itemize}",
 	].join("\n");
@@ -145,19 +150,11 @@ function contactLine(profile: Profile): string {
 }
 
 function jobTools(stack: string[]): string[] {
-	return stack.filter((tool) => !PROCESS_TOOLS.has(tool));
+	return stack.filter((tool) => !isProcessTool(tool));
 }
 
 function text(value: Localized, locale: ResumeLocale): string {
 	return value[locale];
-}
-
-function sentences(value: string): string[] {
-	const parts = value
-		.split(/(?<=\.)\s+/)
-		.map((part) => part.trim())
-		.filter((part) => part !== "");
-	return parts.length > 0 ? parts : [value];
 }
 
 export function renderResume(
@@ -169,7 +166,7 @@ export function renderResume(
 	const { profile, about, experiences, educations } = input;
 	const blocks: string[] = [
 		"\\documentclass[10pt]{article}",
-		"\\usepackage[margin=0.7in,top=0.58in,bottom=0.55in]{geometry}",
+		"\\usepackage[margin=0.55in,top=0.42in,bottom=0.38in]{geometry}",
 		"\\usepackage{fontspec}",
 		"\\usepackage{xcolor}",
 		"\\usepackage{hyperref}",
@@ -185,6 +182,7 @@ export function renderResume(
 		"\\exhyphenpenalty=10000",
 		"\\setlength{\\parindent}{0pt}",
 		"\\setlength{\\parskip}{0pt}",
+		"\\linespread{0.92}\\selectfont",
 		"\\hypersetup{",
 		`  pdftitle={${escapeTex(profile.name)} \u2014 ${escapeTex(text(profile.headline, locale))}},`,
 		`  pdfauthor={${escapeTex(profile.name)}},`,
@@ -193,12 +191,18 @@ export function renderResume(
 		"  linkcolor=black",
 		"}",
 		"\\newcommand{\\resumeheading}[1]{%",
-		"  \\par\\vspace{8pt}%",
+		"  \\par\\vspace{4pt}%",
 		"  {\\large\\bfseries\\color{accent}#1}\\par\\nopagebreak",
 		"  {\\color{accent}\\hrule height 0.4pt}\\par\\vspace{2pt}\\nopagebreak",
 		"}",
 		"\\newcommand{\\resumeentry}[2]{%",
-		"  \\par\\vspace{5pt}{\\bfseries #1}\\hspace{0.75em}\\dotfill\\hspace{0.75em}{\\bfseries #2}\\par\\nopagebreak",
+		"  \\par\\vspace{8pt}{\\bfseries #1}\\hspace{0.75em}\\dotfill\\hspace{0.75em}{\\bfseries #2}\\par\\nopagebreak",
+		"}",
+		"\\newcommand{\\resumecompany}[1]{%",
+		"  {\\bfseries #1}\\par\\nopagebreak",
+		"}",
+		"\\newcommand{\\resumeclient}[2]{%",
+		"  \\par\\vspace{5pt}{\\bfseries #1}\\hspace{0.45em}{\\small $\\cdot$ #2}\\par\\nopagebreak",
 		"}",
 		"\\begin{document}",
 		`{\\LARGE\\bfseries ${escapeTex(profile.name)}}\\par`,
@@ -212,7 +216,7 @@ export function renderResume(
 	for (const experience of experiences) {
 		requiredText(experience.company, "experience.company");
 		requiredText(text(experience.role, locale), "experience.role");
-		if (experience.projects.length === 0) {
+		if (experienceProjects(experience).length === 0) {
 			throw new Error(`Experience ${experience.company} must include a project.`);
 		}
 		const range = formatRange(
@@ -223,23 +227,26 @@ export function renderResume(
 		);
 		blocks.push(
 			`\\resumeentry{${escapeTex(text(experience.role, locale))}}{${range}}`,
-			`${escapeTex(experience.company)}\\par`,
+			`\\resumecompany{${escapeTex(experience.company)}}`,
 		);
-		for (const project of experience.projects) {
-			const name = project.name.trim();
-			if (name !== "") {
-				blocks.push(
-					`\\par\\vspace{3pt}\\nopagebreak{\\bfseries ${escapeTex(name)}}\\par\\nopagebreak`,
+		const clients = experienceClients(experience);
+		if (clients.length > 0) {
+			for (const client of clients) {
+				const clientRange = formatRange(
+					client.date_from,
+					client.date_to,
+					`${experience.company} ${client.name} date`,
+					labels,
 				);
+				blocks.push(
+					`\\resumeclient{${escapeTex(client.name)}}{${escapeTex(clientRange)}}`,
+				);
+				pushProjects(blocks, client.projects, locale);
+				pushStack(blocks, client.stack, labels);
 			}
-			const bullets = itemize(sentences(text(project.engineers, locale)));
-			if (bullets !== "") blocks.push(bullets);
-		}
-		const stack = jobTools(experience.stack);
-		if (stack.length > 0) {
-			blocks.push(
-				`${labels.stack}: ${stack.map((tool) => escapeTex(tool)).join(", ")}\\par`,
-			);
+		} else {
+			pushProjects(blocks, experience.projects ?? [], locale);
+			pushStack(blocks, experienceStack(experience), labels);
 		}
 	}
 
@@ -261,4 +268,38 @@ export function renderResume(
 
 	blocks.push("\\end{document}", "");
 	return blocks.join("\n");
+}
+
+function pushProjects(
+	blocks: string[],
+	projects: ExperienceProject[],
+	locale: ResumeLocale,
+): void {
+	const names = projects
+		.map((project) => project.name.trim())
+		.filter((name) => name !== "");
+	const bullets = projects
+		.map((project) => text(project.engineers, locale).trim())
+		.filter((line) => line !== "");
+	blocks.push("\\begin{samepage}");
+	if (names.length > 0) {
+		blocks.push(
+			`{\\itshape ${names.map((name) => escapeTex(name)).join(", ")}}\\par\\nopagebreak`,
+		);
+	}
+	const list = itemize(bullets);
+	if (list !== "") blocks.push(list);
+	blocks.push("\\end{samepage}");
+}
+
+function pushStack(
+	blocks: string[],
+	stack: string[],
+	labels: ResumeLabels,
+): void {
+	const tools = jobTools(stack);
+	if (tools.length === 0) return;
+	blocks.push(
+		`${labels.stack}: ${tools.map((tool) => escapeTex(tool)).join(", ")}\\par`,
+	);
 }

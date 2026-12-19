@@ -51,6 +51,10 @@ describe("SiteHeader", () => {
 			"download",
 			"Heytor-Victor-Curriculo.pdf",
 		);
+		expect(
+			screen.queryByRole("button", { name: /Tricolor|marca Tricolor/ }),
+		).not.toBeInTheDocument();
+		expect(screen.queryByText("SPFC")).not.toBeInTheDocument();
 
 		navigation.pathname = "/en/contact";
 		rerender(<SiteHeader />);

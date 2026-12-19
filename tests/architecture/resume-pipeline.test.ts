@@ -44,7 +44,9 @@ describe("resume pipeline", () => {
 		expect(script).toContain("deterministic-mode");
 		expect(script).toContain('SOURCE_DATE_EPOCH: "0"');
 		expect(script).toContain("/tmp/portfolio-resume");
+		expect(script).toContain("loadResumeInput");
 	});
+
 
 	it("keeps the renderer out of the client graph", () => {
 		const files = [...sourceFiles("app"), ...sourceFiles("lib/content")];
