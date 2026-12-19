@@ -13,7 +13,7 @@ import { messages } from "@/lib/content/messages";
 import { personJsonLd, profile } from "@/lib/content/profile";
 import { skills } from "@/lib/content/skills";
 import { cn } from "@/lib/utils";
-import { getRequestLocale } from "@/lib/request-locale";
+import { getRequestLocale, getRequestNonce } from "@/lib/request-locale";
 import { themeBootScript } from "@/lib/theme-script";
 
 const inter = Inter({
@@ -81,6 +81,7 @@ export default async function RootLayout({
 	children: ReactNode;
 }) {
 	const locale = await getRequestLocale();
+	const nonce = await getRequestNonce();
 	const copy = messages[locale];
 	const jsonLd = {
 		...personJsonLd,
@@ -97,8 +98,12 @@ export default async function RootLayout({
 			className={cn(inter.variable, jakarta.variable, mono.variable)}
 		>
 			<body className={cn(inter.className, "flex min-h-dvh flex-col antialiased")}>
-				<script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
 				<script
+					nonce={nonce}
+					dangerouslySetInnerHTML={{ __html: themeBootScript }}
+				/>
+				<script
+					nonce={nonce}
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{
 						__html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
