@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { experiences } from "@/lib/content/experiences";
+import { assertProfile } from "@/lib/content/validate";
 import {
 	CURRICULUM_FILENAME,
 	CURRICULUM_PATH,
@@ -33,7 +34,6 @@ describe("profile", () => {
 			"Email",
 			"GitHub",
 			"LinkedIn",
-			"Telegram",
 		]);
 		expect(contactMethods[0]).toEqual({
 			method: "Email",
@@ -56,7 +56,37 @@ describe("profile", () => {
 
 	it("derives skills from the job stacks in first-seen order", () => {
 		expect(skills).toEqual([
-			...new Set(experiences.flatMap((job) => job.stack)),
+			...new Set(
+				experiences.flatMap((job) =>
+					job.clients?.length
+						? job.clients.flatMap((client) => client.stack)
+						: (job.stack ?? []),
+				),
+			),
 		]);
+		expect(skills).toContain("MongoDB");
+		expect(skills).toContain("AlloyDB");
+		expect(skills).not.toContain("Telegram");
+	});
+
+	it("rejects a profile with a bad email or a non-https link", () => {
+		expect(() =>
+			assertProfile({ ...profile, email: "not-an-email" }),
+		).toThrow(/profile.email/);
+		expect(() =>
+			assertProfile({ ...profile, url: "http://heytor.dev" }),
+		).toThrow(/https/);
+		expect(() =>
+			assertProfile({
+				...profile,
+				links: [
+					{
+						method: "GitHub",
+						label: "@heytorvas",
+						url: "http://github.com/heytorvas",
+					},
+				],
+			}),
+		).toThrow(/https/);
 	});
 });

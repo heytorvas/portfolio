@@ -129,6 +129,12 @@ describe("renderResume", () => {
 			"\\resumeentry{Postgraduate Degree in Data Science}{Jul 2023 – Oct 2023}",
 		);
 		expect(tex).toContain("UNICV");
+		expect(tex).toContain("\\itemsep}{0pt}");
+		expect(tex).toContain("\\resumeentry");
+		expect(tex).toContain("\\vspace{8pt}");
+		expect(tex).toContain("\\resumecompany");
+		expect(tex).toContain("{\\bfseries #1}\\par\\nopagebreak");
+		expect(tex).not.toContain("{\\large\\bfseries #1}");
 		expect(tex).toContain("\\item Shipped costs \\& profits.");
 		expect(tex).toContain("\\item Kept \\$100 \\#safe.");
 		expect(tex).toContain("Builds APIs \\& data tools with 100\\% care.");
@@ -203,6 +209,17 @@ describe("renderResume", () => {
 		}
 		expect(tex).not.toContain("Scrum");
 		expect(tex).not.toContain("GitLab");
+		expect(tex).not.toContain("Telegram");
+		expect(tex).not.toContain("t.me/heytor");
+		expect(tex).toContain("EBANX");
+		expect(tex).toContain("V.tal");
+		expect(tex).toContain("Técnico Express");
+		expect(tex).toContain("MongoDB");
+		expect(tex).toContain("AlloyDB");
+		expect(tex).toContain("Python, Django, Selenium, BeautifulSoup, PostgreSQL, Angular");
+		expect(tex).toContain("Pricing Tool, P\\&S, Anonymous");
+		expect(tex).toContain("Facelink, FaceMatch, Liveness, Onlylabels");
+		expect(tex.indexOf("V.tal")).toBeLessThan(tex.indexOf("EBANX"));
 		expect(tex).not.toContain("\\resumeheading{Skills}");
 		expect(tex).not.toContain("\\resumeheading{Competências}");
 	});

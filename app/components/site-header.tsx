@@ -204,7 +204,7 @@ export function SiteHeader() {
 					>
 						<span aria-hidden="true">hv</span>
 					</Link>
-					<TricolorMark showLabel={t.eggShow} hideLabel={t.eggHide} />
+					<TricolorMark />
 				</div>
 				<button
 					ref={menuButtonRef}

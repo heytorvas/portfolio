@@ -17,8 +17,6 @@ export type Messages = {
 	langSwitch: string;
 	themeToDark: string;
 	themeToLight: string;
-	eggShow: string;
-	eggHide: string;
 	heroTitle: string;
 	expHeading: string;
 	lensLabel: string;

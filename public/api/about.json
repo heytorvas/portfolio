@@ -1,10 +1,10 @@
 {
 	"everyone": {
-		"en": "I build reliable backend systems, APIs, and data pipelines—turning complex pricing rules, identity checks, and public records into clear software that both teams and non-technical stakeholders can trust.",
-		"pt": "Construo sistemas backend, APIs e pipelines de dados confiáveis—transformando regras de precificação, validação de identidade e registros públicos em software claro para times técnicos e de negócio."
+		"en": "Software, data, and digital products that move from idea into use.",
+		"pt": "Software, dados e produtos digitais que saem da ideia e entram em uso."
 	},
 	"engineers": {
-		"en": "Software engineer focused on Python APIs, data pipelines, and internal tools. Earlier work covers data engineering, collection pipelines, and image-recognition models.",
-		"pt": "Engenheiro de software focado em APIs Python, pipelines de dados e ferramentas internas. O trabalho anterior inclui engenharia de dados, pipelines de coleta e modelos de reconhecimento de imagens."
+		"en": "Software engineer with a bachelor's degree in Information Systems and a specialization in Data Science and Big Data. Current work at Objective is an allocation to V.tal on Técnico Express, with Python and FastAPI services, a TypeScript and React interface, and data on AlloyDB, BigQuery, and GCP. The previous EBANX cycle covered internal pricing, compliance, and anonymization services. Earlier experience includes facial biometrics, data pipelines, and geospatial portals.",
+		"pt": "Engenheiro de software com bacharelado em Sistemas de Informação e especialização em Ciência de Dados e Big Data. Atuação atual na Objective, com alocação na V.tal no Técnico Express: APIs em Python e FastAPI, interface TypeScript e React, e dados em AlloyDB, BigQuery e GCP. O ciclo anterior na EBANX cobriu serviços internos de precificação, conformidade e anonimização. A experiência prévia inclui biometria facial, pipelines de dados e portais geoespaciais."
 	}
 }

@@ -1,5 +1,5 @@
 \documentclass[10pt]{article}
-\usepackage[margin=0.7in,top=0.58in,bottom=0.55in]{geometry}
+\usepackage[margin=0.55in,top=0.42in,bottom=0.38in]{geometry}
 \usepackage{fontspec}
 \usepackage{xcolor}
 \usepackage{hyperref}
@@ -15,6 +15,7 @@
 \exhyphenpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
+\linespread{0.92}\selectfont
 \hypersetup{
   pdftitle={Heytor Victor — Software Engineer},
   pdfauthor={Heytor Victor},
@@ -23,62 +24,75 @@
   linkcolor=black
 }
 \newcommand{\resumeheading}[1]{%
-  \par\vspace{8pt}%
+  \par\vspace{4pt}%
   {\large\bfseries\color{accent}#1}\par\nopagebreak
   {\color{accent}\hrule height 0.4pt}\par\vspace{2pt}\nopagebreak
 }
 \newcommand{\resumeentry}[2]{%
-  \par\vspace{5pt}{\bfseries #1}\hspace{0.75em}\dotfill\hspace{0.75em}{\bfseries #2}\par\nopagebreak
+  \par\vspace{8pt}{\bfseries #1}\hspace{0.75em}\dotfill\hspace{0.75em}{\bfseries #2}\par\nopagebreak
+}
+\newcommand{\resumecompany}[1]{%
+  {\bfseries #1}\par\nopagebreak
+}
+\newcommand{\resumeclient}[2]{%
+  \par\vspace{5pt}{\bfseries #1}\hspace{0.45em}{\small $\cdot$ #2}\par\nopagebreak
 }
 \begin{document}
 {\LARGE\bfseries Heytor Victor}\par
 {\large Software Engineer}\par\vspace{2pt}
-heytor@heytor.dev · \href{https://heytor.dev}{heytor.dev} · \href{https://github.com/heytorvas}{github.com/heytorvas} · \href{https://www.linkedin.com/in/heytorvictor/}{www.linkedin.com/in/heytorvictor} · \href{https://t.me/heytor}{t.me/heytor}\par
+heytor@heytor.dev · \href{https://heytor.dev}{heytor.dev} · \href{https://github.com/heytorvas}{github.com/heytorvas} · \href{https://www.linkedin.com/in/heytorvictor/}{www.linkedin.com/in/heytorvictor}\par
 \resumeheading{Summary}
-Software engineer focused on Python APIs, data pipelines, and internal tools. Earlier work covers data engineering, collection pipelines, and image-recognition models.\par
+Software engineer with a bachelor's degree in Information Systems and a specialization in Data Science and Big Data. Current work at Objective is an allocation to V.tal on Técnico Express, with Python and FastAPI services, a TypeScript and React interface, and data on AlloyDB, BigQuery, and GCP. The previous EBANX cycle covered internal pricing, compliance, and anonymization services. Earlier experience includes facial biometrics, data pipelines, and geospatial portals.\par
 \resumeheading{Experience}
 \resumeentry{Software Engineer}{Apr 2024 – Present}
-Objective\par
-\par\vspace{3pt}\nopagebreak{\bfseries Pricing Tool}\par\nopagebreak
-\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
-\item Development of an internal tool for product costs and profits.
+\resumecompany{Objective}
+\resumeclient{V.tal}{Jul 2026 – Present}
+\begin{samepage}
+{\itshape Técnico Express}\par\nopagebreak
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\leftmargin}{1.15em}
+\item Python and FastAPI APIs for the provider-to-carrier workflow, with a TypeScript and React interface. Persistence in AlloyDB on GCP; operational queries in BigQuery and dashboards in Grafana.
 \end{itemize}
-\par\vspace{3pt}\nopagebreak{\bfseries P\&S}\par\nopagebreak
-\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
-\item Development of an internal tool to validate sanctioned and politically exposed people.
+\end{samepage}
+Stack: Python, TypeScript, FastAPI, React, AlloyDB, BigQuery, GCP, Grafana\par
+\resumeclient{EBANX}{Apr 2024 – Jun 2026}
+\begin{samepage}
+{\itshape Pricing Tool, P\&S, Anonymous}\par\nopagebreak
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\leftmargin}{1.15em}
+\item Pricing service in Flask and FastAPI that calculates costs and margins and stores the results in PostgreSQL, MySQL, and DynamoDB, deployed with Docker on AWS.
+\item FastAPI screening API that queries sanctions and politically exposed person sources and stores the validation result in the client SQL and DynamoDB stack on AWS.
+\item Python anonymization service that transforms sensitive records under information-security policies, on PostgreSQL, MySQL, and DynamoDB, running in Docker on AWS.
 \end{itemize}
-\par\vspace{3pt}\nopagebreak{\bfseries Anonymous}\par\nopagebreak
-\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
-\item Development of an internal tool for data anonymization in accordance with information security standards and policies.
-\end{itemize}
+\end{samepage}
 Stack: Python, Flask, FastAPI, PostgreSQL, MySQL, DynamoDB, AWS, Docker\par
 \resumeentry{Software Engineer}{Mar 2022 – Apr 2024}
-idwall\par
-\par\vspace{3pt}\nopagebreak{\bfseries Facelink \& FaceMatch}\par\nopagebreak
-\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
-\item Development of a facial biometric validation tool using a selfie and the taxpayer identification number (CPF).
+\resumecompany{idwall}
+\begin{samepage}
+{\itshape Facelink, FaceMatch, Liveness, Onlylabels}\par\nopagebreak
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\leftmargin}{1.15em}
+\item FastAPI API matching a selfie to a CPF, stored in MongoDB and PostgreSQL, running on Docker and Kubernetes.
+\item FastAPI API matching a selfie to a document photo, on the same MongoDB, PostgreSQL, Docker, and Kubernetes stack.
+\item Onboarding liveness service with look-aside, blink, and smile challenges; batch data on Airflow, Spark, BigQuery, Databricks, AWS, and GCS.
+\item Internal image-labeling product on the same Airflow, Spark, BigQuery, Databricks, AWS, and GCS pipeline.
 \end{itemize}
-\par\vspace{3pt}\nopagebreak{\bfseries Liveness \& Onlylabels}\par\nopagebreak
-\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
-\item Development of an authentication tool based on facial recognition.
-\item Development of an internal image-labeling tool.
-\end{itemize}
-Stack: Python, FastAPI, Kubernetes, Airflow, Spark, BigQuery, Databricks, AWS / GCS\par
+\end{samepage}
+Stack: Python, FastAPI, MongoDB, PostgreSQL, Docker, Kubernetes, Airflow, Spark, BigQuery, Databricks, AWS, GCS\par
 \resumeentry{Data Scientist}{Jan 2021 – Mar 2022}
-Zetta\par
-\par\vspace{3pt}\nopagebreak{\bfseries MPF, VALE \& MVPOWER}\par\nopagebreak
-\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
-\item Development of ETLs for data extraction and visualization APIs using a message broker.
-\item Development of a GeoNode portal for maps, layers, and documents.
+\resumecompany{Zetta}
+\begin{samepage}
+{\itshape MPF, VALE \& MVPOWER}\par\nopagebreak
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\leftmargin}{1.15em}
+\item Python ETLs with Selenium and BeautifulSoup; Flask and Django APIs that publish the data through RabbitMQ and Redis. GeoNode portals with layers and documents in GeoServer and geometries in PostGIS.
 \end{itemize}
-Stack: Python, Flask, Django, RabbitMQ, Redis, PostGIS, Angular\par
+\end{samepage}
+Stack: Python, Flask, Django, Selenium, BeautifulSoup, RabbitMQ, Redis, PostgreSQL, PostGIS, Angular\par
 \resumeentry{Data Engineer}{Oct 2019 – Oct 2020}
-ESC\par
-\par\vspace{3pt}\nopagebreak{\bfseries TCE/TO}\par\nopagebreak
-\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
-\item ETL scraping of expenses from the transparency portals of Tocantins municipalities.
-\item Development of a statistics dashboard about organizations, using APIs.
+\resumecompany{ESC}
+\begin{samepage}
+{\itshape TCE/TO}\par\nopagebreak
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\leftmargin}{1.15em}
+\item Python ETLs with Selenium and BeautifulSoup that extract spending from municipal transparency portals into PostgreSQL. Angular dashboard fed by organization APIs.
 \end{itemize}
+\end{samepage}
 Stack: Python, Django, Selenium, BeautifulSoup, PostgreSQL, Angular\par
 \resumeheading{Education}
 \resumeentry{Postgraduate Degree in Data Science and Big Data}{Jul 2023 – Oct 2023}

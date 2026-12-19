@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/content/locale";
+import type { Locale } from "./locale.ts";
 
 export const MONTH_LABELS = {
 	en: [

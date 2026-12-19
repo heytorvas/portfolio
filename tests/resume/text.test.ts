@@ -89,6 +89,31 @@ describe("committed resume pdf", () => {
 				).toEqual([]);
 				expect(text).toContain(present);
 				expect(text).not.toContain(other);
+				for (const token of [
+					"Objective",
+					"V.tal",
+					"EBANX",
+					"Técnico Express",
+					"idwall",
+					"Facelink",
+					"FaceMatch",
+					"Liveness",
+					"Onlylabels",
+					"Python",
+					"FastAPI",
+					"BigQuery",
+					"Django",
+					profile.email,
+				]) {
+					expect(text, token).toContain(token);
+				}
+			}
+
+			try {
+				const info = execFileSync("pdfinfo", [file], { encoding: "utf8" });
+				expect(info).toMatch(/Pages:\s+1\b/);
+			} catch (error) {
+				if (process.env.CI) throw error;
 			}
 		},
 	);

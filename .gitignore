@@ -40,6 +40,7 @@ next-env.d.ts
 # Agent / local design scratch (never publish)
 .superpowers/
 docs/superpowers/
+/tmp/
 
 # Pinned Tectonic binary downloaded by npm run resume
 /.tools/

@@ -1,8 +1,8 @@
 {
 	"metaTitle": "Heytor Victor - Software Engineer",
-	"metaDescription": "Heytor Victor builds reliable backend systems, APIs, and data pipelines for pricing, identity, and public records.",
+	"metaDescription": "Heytor Victor is a software engineer building backend systems, APIs, and data tools.",
 	"contactMetaTitle": "Contact — Heytor Victor",
-	"contactMetaDescription": "Reach Heytor Victor by email, GitHub, LinkedIn, or Telegram.",
+	"contactMetaDescription": "Reach Heytor Victor by email, GitHub, or LinkedIn.",
 	"skip": "Skip to content",
 	"navContact": "Contact",
 	"navResume": "Resume",
@@ -13,8 +13,6 @@
 	"langSwitch": "Switch to Portuguese",
 	"themeToDark": "Switch to dark theme",
 	"themeToLight": "Switch to light theme",
-	"eggShow": "Show São Paulo Tricolor mark",
-	"eggHide": "Hide São Paulo Tricolor mark",
 	"heroTitle": "Hi, I’m Heytor.",
 	"expHeading": "Experience",
 	"lensLabel": "Choose reading perspective",
@@ -24,7 +22,7 @@
 	"stackLabel": "Technologies",
 	"footerRights": "All rights reserved.",
 	"contactHeading": "Contact",
-	"contactIntro": "If you'd like to get in touch—whether you have a question, want to discuss a project, or just say hi—you can reach me using any of the methods below.",
+	"contactIntro": "To get in touch—whether with a question, a project conversation, or just to say hi—use any of the channels below.",
 	"copy": "Copy",
 	"copied": "Copied",
 	"newTab": "opens in a new tab",
@@ -34,7 +32,6 @@
 	"methods": {
 		"Email": "Email",
 		"GitHub": "GitHub",
-		"LinkedIn": "LinkedIn",
-		"Telegram": "Telegram"
+		"LinkedIn": "LinkedIn"
 	}
 }

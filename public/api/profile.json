@@ -17,11 +17,6 @@
 			"method": "LinkedIn",
 			"label": "@heytorvictor",
 			"url": "https://www.linkedin.com/in/heytorvictor/"
-		},
-		{
-			"method": "Telegram",
-			"label": "@heytor",
-			"url": "https://t.me/heytor"
 		}
 	]
 }

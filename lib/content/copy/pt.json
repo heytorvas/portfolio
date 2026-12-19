@@ -1,8 +1,8 @@
 {
 	"metaTitle": "Heytor Victor - Engenheiro de Software",
-	"metaDescription": "Heytor Victor constrói sistemas backend, APIs e pipelines de dados para precificação, identidade e registros públicos.",
+	"metaDescription": "Heytor Victor é engenheiro de software e constrói sistemas backend, APIs e ferramentas de dados.",
 	"contactMetaTitle": "Contato — Heytor Victor",
-	"contactMetaDescription": "Fale com Heytor Victor por e-mail, GitHub, LinkedIn ou Telegram.",
+	"contactMetaDescription": "Fale com Heytor Victor por e-mail, GitHub ou LinkedIn.",
 	"skip": "Ir para o conteúdo",
 	"navContact": "Contato",
 	"navResume": "Currículo",
@@ -13,8 +13,6 @@
 	"langSwitch": "Mudar para inglês",
 	"themeToDark": "Mudar para o tema escuro",
 	"themeToLight": "Mudar para o tema claro",
-	"eggShow": "Mostrar a marca Tricolor",
-	"eggHide": "Ocultar a marca Tricolor",
 	"heroTitle": "Oi, eu sou o Heytor.",
 	"expHeading": "Experiência",
 	"lensLabel": "Escolha a perspectiva de leitura",
@@ -24,7 +22,7 @@
 	"stackLabel": "Tecnologias",
 	"footerRights": "Todos os direitos reservados.",
 	"contactHeading": "Contato",
-	"contactIntro": "Se quiser entrar em contato — seja para tirar uma dúvida, conversar sobre um projeto ou apenas dizer oi — você pode me encontrar por qualquer um dos canais abaixo.",
+	"contactIntro": "Se quiser entrar em contato — seja para tirar uma dúvida, conversar sobre um projeto ou apenas dizer oi — os canais abaixo estão disponíveis.",
 	"copy": "Copiar",
 	"copied": "Copiado",
 	"newTab": "abre em uma nova aba",
@@ -34,7 +32,6 @@
 	"methods": {
 		"Email": "E-mail",
 		"GitHub": "GitHub",
-		"LinkedIn": "LinkedIn",
-		"Telegram": "Telegram"
+		"LinkedIn": "LinkedIn"
 	}
 }

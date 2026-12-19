@@ -29,14 +29,23 @@ export type ExperienceProject = {
 	engineers: Localized;
 };
 
+export type ExperienceClient = {
+	name: string;
+	date_from: string;
+	date_to: string | null;
+	stack: string[];
+	projects: ExperienceProject[];
+};
+
 export type Experience = {
 	company: string;
 	logo: string;
 	date_from: string;
 	date_to: string | null;
 	role: Localized;
-	stack: string[];
-	projects: ExperienceProject[];
+	stack?: string[];
+	projects?: ExperienceProject[];
+	clients?: ExperienceClient[];
 };
 
 export type Education = {

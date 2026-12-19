@@ -4,8 +4,8 @@ import { createWriteStream, existsSync, mkdirSync, readFileSync, rmSync, writeFi
 import { copyFile, mkdir, rename } from "node:fs/promises";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
-import type { About, Education, Experience, Profile } from "../lib/content/types.ts";
-import { renderResume, type ResumeInput } from "../lib/resume/render.ts";
+import { loadResumeInput } from "../lib/resume/input.ts";
+import { renderResume } from "../lib/resume/render.ts";
 
 const TECTONIC_VERSION = "0.17.0";
 const TECTONIC_SHA256 =
@@ -15,19 +15,6 @@ const TECTONIC_URL = `https://github.com/tectonic-typesetting/tectonic/releases/
 const TOOL_DIR = `.tools/tectonic/${TECTONIC_VERSION}`;
 const BUILD_DIR = "/tmp/portfolio-resume";
 const TECTONIC_BUNDLE = "https://relay.fullyjustified.net/default_bundle_v33.tar";
-
-function readJson<T>(path: string): T {
-	return JSON.parse(readFileSync(path, "utf8")) as T;
-}
-
-function loadInput(): ResumeInput {
-	return {
-		profile: readJson<Profile>("public/api/profile.json"),
-		about: readJson<About>("public/api/about.json"),
-		experiences: readJson<Experience[]>("public/api/experiences.json"),
-		educations: readJson<Education[]>("public/api/educations.json"),
-	};
-}
 
 function sha256(path: string): string {
 	return createHash("sha256").update(readFileSync(path)).digest("hex");
@@ -128,7 +115,7 @@ async function compile(
 }
 
 async function main(): Promise<void> {
-	const input = loadInput();
+	const input = loadResumeInput();
 	const binary = await ensureTectonic();
 	await compile(binary, "resume", renderResume(input, "en"), "resume.pdf");
 	await compile(
